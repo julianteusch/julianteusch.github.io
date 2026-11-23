@@ -1,7 +1,303 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RouteNAM | KDD 2027</title>
-<style>*{box-sizing:border-box}body{margin:0;color:#192c32;font:17px/1.55 system-ui}header,main,footer{max-width:1140px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;border-bottom:1px solid #d2dedd}a{color:#14665d}h1{font-size:3.2rem;margin:0}h2{line-height:1.2}section{margin:46px 0}small{color:#24665e;font-weight:700}figure{margin:0;min-width:0}img{width:100%;display:block}figcaption{font-size:.95rem}.plots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.plots figure{border-top:3px solid #23786c;padding-top:12px}.plots figure:nth-child(2){border-color:#a74d28}.plots figure:nth-child(3){border-color:#426594}.plots img{height:220px;object-fit:contain}.intro{max-width:780px;font-size:1.2rem}.result{padding:26px;background:#eaf4f0}.result b{font-size:2.1rem}footer{border-top:1px solid #ccc}@media(max-width:720px){.plots{grid-template-columns:1fr}.plots img{height:auto}h1{font-size:2.6rem}}</style>
-<header><a href="../../">Julian Teusch</a><nav><a href="./" lang="en">EN</a> · <a href="de.html" lang="de">DE</a></nav></header><main><section><small>KDD 2027 · Accepted</small><h1>RouteNAM</h1><h2>Source-Attributed Additive Probabilistic Forecasting on Dynamic Graphs</h2><p>Julian Teusch · Sören Schleibaum · Monika Sester · Sven Hartmann</p><p class="intro">Two forecasts can agree on expected demand and still disagree about uncertainty. RouteNAM shows which past graph states the model uses and how its learned concepts change the forecast distribution.</p></section>
-<section><small>NYC Yellow Taxi · 2024-03-19 · 18:00–19:00</small><h2>One zone, one hour: what makes the forecast narrower?</h2><div class="plots"><figure><small>01</small><h3>Past states</h3><a href="fig2_nyc_sources.png"><img src="fig2_nyc_sources.png" alt="Past states: NYC Yellow Taxi"></a><figcaption>Of 46 candidate states, concept 11 primarily uses the same zone four hours earlier.</figcaption></figure><figure><small>02</small><h3>Parameter effects</h3><a href="fig2_nyc_effect_curve.png"><img src="fig2_nyc_effect_curve.png" alt="Parameter effects: NYC Yellow Taxi"></a><figcaption>At the marked concept value (16.2), the size parameter increases while expected demand barely changes.</figcaption></figure><figure><small>03</small><h3>Forecast distribution</h3><a href="fig2_nyc_distribution.png"><img src="fig2_nyc_distribution.png" alt="Forecast distribution: NYC Yellow Taxi"></a><figcaption>Holding all other terms fixed, the conditional count distribution narrows relative to the zero anchor. The observed 634 pickups are shown only for comparison.</figcaption></figure></div></section>
-<section class="result"><b>10 / 11</b><p>Across eleven datasets, RouteNAM achieved the best continuous ranked probability score (CRPS) on ten among models that learn predictive distributions. This score evaluates the distribution, not just its mean.</p></section>
-<section><h2>How RouteNAM builds a forecast</h2><a href="routenam_architecture.png"><img src="routenam_architecture.png" alt="RouteNAM: graph encoder, source posterior, additive distributional head"></a><p>Attribution describes the model’s computation, not a causal effect of past events.</p></section></main><footer>RouteNAM · ACM SIGKDD 2027</footer></html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RouteNAM | KDD 2027</title>
+  <meta name="description" content="RouteNAM is a probabilistic dynamic-graph forecaster whose explanation is built into the forward pass (KDD 2027). Short overview with an interactive NYC Yellow Taxi case study.">
+  <link rel="alternate" hreflang="en" href="./">
+  <link rel="alternate" hreflang="de" href="de.html">
+  <link rel="stylesheet" href="routenam.css">
+  <script>document.documentElement.className = 'js';</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="home" href="../../">Julian Teusch</a>
+    <nav class="page-nav" aria-label="Sections">
+      <a href="#idea">Idea</a>
+      <a href="#model">Model</a>
+      <a href="#case">NYC case</a>
+      <a href="#results">Results</a>
+      <a href="#limits">Limits</a>
+    </nav>
+    <nav class="lang" aria-label="Language">
+      <a href="./" lang="en" hreflang="en" aria-current="page">EN</a>
+      <a href="de.html" lang="de" hreflang="de">DE</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="title">
+    <div class="wrap">
+      <div>
+        <p class="kicker">KDD 2027 · Accepted paper</p>
+        <h1 id="title">RouteNAM</h1>
+        <p class="subtitle">Source-Attributed Additive Probabilistic Forecasting on Dynamic Graphs</p>
+        <p class="authors">Julian Teusch · Sören Schleibaum · Monika Sester · Sven Hartmann</p>
+        <div class="lede">
+          <p>Forecasts on dynamic graphs guide operational decisions in mobility, environmental monitoring and energy systems. There, accuracy alone is not enough: operators also need predictive uncertainty and an inspectable account of which historical graph states the model routed into each forecast.</p>
+          <p>RouteNAM is a probabilistic dynamic-graph forecaster whose explanation is built into the forward pass. The name combines target-specific source attribution (<em>Route</em>) with a neural additive model (<em>NAM</em>) that sets the parameters of the predictive distribution.</p>
+        </div>
+      </div>
+      <aside class="returns" aria-labelledby="returns-title">
+        <h2 id="returns-title">For each forecast, the same forward pass returns</h2>
+        <ul>
+          <li>a predictive distribution, for counts a negative binomial or zero-inflated negative binomial</li>
+          <li>source attribution: probabilities over candidate past node-time states</li>
+          <li>exact signed contributions of each concept to each distribution parameter, on the link scale</li>
+          <li>the contribution of a learned lag correction and a gated persistence path</li>
+          <li>posterior-predictive uncertainty, split into an aleatoric and an epistemic part</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section idea" id="idea" aria-labelledby="idea-title">
+    <div class="wrap">
+      <p class="kicker">The idea</p>
+      <h2 id="idea-title">Three questions about one forecast</h2>
+      <p class="section-lede">A dynamic-graph forecaster predicts the next value at every node: pickups in a taxi zone, a sensor reading, the load of one electricity series. For a single target, the paper separates three questions that are often conflated. RouteNAM answers each of them from quantities in its own computation, without a mask fitted after prediction.</p>
+      <ol class="questions">
+        <li>
+          <span class="q-num" aria-hidden="true">1</span>
+          <h3>Which distribution?</h3>
+          <p>RouteNAM predicts a full distribution of the target. For counts, its parameters are a mean, a size (inverse dispersion) and, for zero-inflated data, a zero-inflation probability. For continuous data, they are a location and a scale.</p>
+        </li>
+        <li>
+          <span class="q-num" aria-hidden="true">2</span>
+          <h3>Which past states?</h3>
+          <p>For every target and every latent concept, a categorical source posterior assigns probabilities to candidate states in the history window, such as the zone itself at earlier hours or zones linked by origin–destination flows.</p>
+        </li>
+        <li>
+          <span class="q-num" aria-hidden="true">3</span>
+          <h3>Which parameters move?</h3>
+          <p>Each concept enters the forecast through one learned curve per distribution parameter. The contributions add up exactly on the link scale, so the report shows whether a concept changes the mean, the dispersion or the zero-inflation.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section method" id="model" aria-labelledby="model-title">
+    <div class="wrap">
+      <p class="kicker">Model</p>
+      <h2 id="model-title">How RouteNAM builds a forecast</h2>
+      <p class="section-lede">The forward pass has three parts. The circled numbers in the diagram mark where each of the three questions is answered.</p>
+      <ol class="stages">
+        <li>
+          <span class="tag">Encoder</span>
+          <h3>Relational graph encoder</h3>
+          <p>The history window (four hourly snapshots for the OD datasets) becomes a graph of node-time states with self, temporal and directed flow edges. Message passing with a learned gate per relation type encodes each state.</p>
+        </li>
+        <li>
+          <span class="tag">Route · question 2</span>
+          <h3>Variational source posterior</h3>
+          <p>For target <i class="v">i</i> and concept <i class="v">k</i>, a latent source variable selects one state <i class="v">u</i> from the candidate set. Its probabilities <i class="v">α</i><sub><i>u→i,k</i></sub> are the source attribution. The concept value is a Gaussian mixture over the sources:</p>
+          <p class="formula"><i>C</i><sub><i>i,k</i></sub> ~ Σ<sub><i>u</i></sub> <i>α</i><sub><i>u→i,k</i></sub> 𝒩(<i>m</i><sub><i>u,k</i></sub>, <i>s</i><sup>2</sup><sub><i>u,k</i></sub>)</p>
+          <p>The paper calls these learned scalar summaries latent distributional concepts. They are not assumed to match human-annotated concepts.</p>
+        </li>
+        <li>
+          <span class="tag">NAM · questions 3 and 1</span>
+          <h3>Additive distributional head</h3>
+          <p>Each distribution parameter <i class="v">p</i> gets an additive predictor on its link scale:</p>
+          <p class="formula"><i>η</i><sub><i>i,p</i></sub> = <i>b̃</i><sub><i>p</i></sub> + Σ<sub><i>k</i></sub> <i>g̃</i><sub><i>k,p</i></sub>(<i>C</i><sub><i>i,k</i></sub>) + lag and persistence terms</p>
+          <p>The lag and persistence terms enter the mean only. Each effect is anchored at zero, <i class="v">g̃</i>(<i class="v">c</i>) = <i class="v">g</i>(<i class="v">c</i>) − <i class="v">g</i>(0), which fixes the additive constant without changing any forecast. Link functions map <i class="v">η</i> to the distribution parameters.</p>
+        </li>
+      </ol>
+      <figure class="arch" tabindex="0" aria-label="RouteNAM architecture diagram (scrolls sideways on small screens)">
+        <a href="routenam_architecture.png"><img src="routenam_architecture.png" width="1500" height="345" alt="RouteNAM forward pass: history window, graph encoder, then for each concept source choice, scalar concept and shape functions, then addition on the link scale and the conditional distribution. Circled labels: 2, which past states, at the source choice; 3, which parameters move, at the shape functions; 1, which distribution, at the output."></a>
+        <figcaption>Relational message passing with relation-specific gates encodes the observed history. For each target and concept, a latent source posterior weights encoded candidate node-time states. Their concept summaries feed an additive distributional head with decomposable link-scale effects, a learned lag correction and a gated persistence path. Select the diagram to open it at full size.</figcaption>
+      </figure>
+      <p class="method-note">The model is trained variationally, with Bayesian weights in the source scorer and the effect networks. By the law of total variance, the predictive variance splits into aleatoric uncertainty from the likelihood and epistemic uncertainty from posterior variation in sources, concepts and weights.</p>
+    </div>
+  </section>
+
+  <section class="section case" id="case" aria-labelledby="case-title">
+    <div class="wrap">
+      <div class="case-intro">
+        <div>
+          <p class="kicker">Case study · NYC Yellow Taxi</p>
+          <h2 id="case-title">One zone, one hour: which concept narrows the forecast?</h2>
+          <p>The paper illustrates the local report on a public NYC Yellow Taxi forecast. We follow one latent concept, concept 11, through that report in three steps: what it changes in the predictive distribution, which past state it reads, and how it moves each distribution parameter.</p>
+        </div>
+        <dl class="context">
+          <dt>Data</dt><dd>NYC Yellow Taxi, public</dd>
+          <dt>Target</dt><dd>Pickups in one zone, next hour</dd>
+          <dt>Forecast hour</dt><dd>2024-03-19, 18:00–19:00</dd>
+          <dt>Distribution</dt><dd>Zero-inflated negative binomial</dd>
+        </dl>
+      </div>
+
+      <div class="steps" data-steps>
+        <div class="trace-wrap">
+          <p class="trace-title" id="trace-title">Computation path of concept 11 in this forecast</p>
+          <ol class="trace" aria-labelledby="trace-title">
+            <li data-trace-node="source">
+              <span class="t-label">Source</span>
+              <span class="t-value blue">Own zone, 4 h earlier</span>
+              <span class="t-sub">α = 0.916</span>
+            </li>
+            <li data-trace-node="concept">
+              <span class="t-label">Concept 11</span>
+              <span class="t-value">c = 16.2</span>
+              <span class="t-sub">anchor at c = 0</span>
+            </li>
+            <li data-trace-node="effect">
+              <span class="t-label">Link-scale effects</span>
+              <span class="t-value"><span class="orange">size up</span>, <span class="blue">mean ≈ 0</span></span>
+              <span class="t-sub">zero-inflation logit down</span>
+            </li>
+            <li data-trace-node="dist">
+              <span class="t-label">Predictive distribution</span>
+              <span class="t-value">SD 124 instead of 187</span>
+              <span class="t-sub">mean 584.4 in both</span>
+            </li>
+          </ol>
+        </div>
+
+        <div class="stepper" role="tablist" aria-label="Case study steps">
+          <button class="tab" role="tab" id="nyc-tab-1" aria-controls="nyc-step-1" aria-selected="true">
+            <span class="num" aria-hidden="true">1</span>
+            <span class="label">Distribution</span>
+            <span class="question">Which distribution?</span>
+          </button>
+          <button class="tab" role="tab" id="nyc-tab-2" aria-controls="nyc-step-2" aria-selected="false" tabindex="-1">
+            <span class="num" aria-hidden="true">2</span>
+            <span class="label">Source, 4 h earlier</span>
+            <span class="question">Which past states?</span>
+          </button>
+          <button class="tab" role="tab" id="nyc-tab-3" aria-controls="nyc-step-3" aria-selected="false" tabindex="-1">
+            <span class="num" aria-hidden="true">3</span>
+            <span class="label">Parameter effect</span>
+            <span class="question">Which parameters move?</span>
+          </button>
+        </div>
+        <div class="progress" aria-hidden="true"><span></span></div>
+
+        <div class="panels">
+          <article class="panel" role="tabpanel" id="nyc-step-1" aria-labelledby="nyc-tab-1" tabindex="0" data-trace="dist">
+            <figure>
+              <a href="fig2_nyc_distribution.png"><img src="fig2_nyc_distribution.png" width="1500" height="1105" alt="Predictive distribution of taxi pickups in the next hour. Solid blue curve, with concept 11: standard deviation 124. Dashed orange curve, concept 11 at its anchor: standard deviation 187. Both means are 584.4. A triangle marks the observed count."></a>
+              <figcaption>Select the figure to open it at full size.</figcaption>
+            </figure>
+            <div class="explain">
+              <p class="step-count">Step 1 of 3</p>
+              <h3>Same mean, narrower distribution</h3>
+              <p>The figure compares two versions of the same forecast. The solid curve uses concept 11 at its value in this case. The dashed curve sets concept 11 to its zero anchor and keeps every other term fixed. Both have a mean of 584.4 pickups, but the standard deviation falls from 187 to 124.</p>
+              <dl class="readout">
+                <div class="blue"><dt>SD with concept 11</dt><dd>124</dd></div>
+                <div class="orange"><dt>SD at anchor</dt><dd>187</dd></div>
+                <div><dt>Mean, both curves</dt><dd>584.4</dd></div>
+              </dl>
+              <p class="note">The triangle marks the 634 pickups observed afterwards. This value lies after the input window and is not part of the model input.</p>
+              <div class="pager">
+                <button type="button" class="primary" data-go="next">Next: which past state?</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel" role="tabpanel" id="nyc-step-2" aria-labelledby="nyc-tab-2" tabindex="0" data-trace="source concept">
+            <figure>
+              <a href="fig2_nyc_sources.png"><img src="fig2_nyc_sources.png" width="1500" height="1105" alt="Source probabilities of concept 11. Own zone, lag 4 hours: 0.916. Own zone, lag 3 hours: 0.078. Zone 226 via origin–destination flow, lag 1 hour: 0.004. 43 other candidate states: 0.002."></a>
+              <figcaption>Select the figure to open it at full size.</figcaption>
+            </figure>
+            <div class="explain">
+              <p class="step-count">Step 2 of 3</p>
+              <h3>The same zone, four hours earlier</h3>
+              <p>For this target, concept 11 can draw on 46 candidate states. Its source posterior puts 0.916 of the probability on the zone's own state four hours earlier and 0.078 on the state three hours earlier. The zone's own history thus receives 0.994 in total; zone 226, linked by origin–destination flow, receives 0.004.</p>
+              <p>These sums are exact: the probabilities belong to a latent variable in the model, so a group such as one zone or one lag has the summed probability of the source falling into that group.</p>
+              <dl class="readout">
+                <div class="blue"><dt>Own zone, 4 h earlier</dt><dd>0.916</dd></div>
+                <div class="blue"><dt>Own zone, 3 h earlier</dt><dd>0.078</dd></div>
+                <div><dt>Zone 226 (OD flow), 1 h earlier</dt><dd>0.004</dd></div>
+                <div><dt>43 other candidate states</dt><dd>0.002</dd></div>
+              </dl>
+              <p class="note">Source attribution describes how the model routes encoded states into concept 11. It does not measure a causal effect of past demand.</p>
+              <div class="pager">
+                <button type="button" data-go="prev">Back</button>
+                <button type="button" class="primary" data-go="next">Next: which parameters move?</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel" role="tabpanel" id="nyc-step-3" aria-labelledby="nyc-tab-3" tabindex="0" data-trace="concept effect">
+            <figure>
+              <a href="fig2_nyc_effect_curve.png"><img src="fig2_nyc_effect_curve.png" width="1500" height="1105" alt="Zero-anchored shape functions of concept 11 over the concept value. The mean link stays near zero, the size link rises and the zero-inflation logit falls. A dotted line marks the value of this case."></a>
+              <figcaption>Select the figure to open it at full size.</figcaption>
+            </figure>
+            <div class="explain">
+              <p class="step-count">Step 3 of 3</p>
+              <h3>The size parameter moves, the mean barely does</h3>
+              <p>Concept 11 acts through one learned curve per distribution parameter, measured relative to the anchor at c = 0. At this case's concept value of 16.2 (dotted line), the size link is clearly positive and the zero-inflation logit is negative. The mean link stays close to zero.</p>
+              <p>In the negative binomial part of the model, the variance is <span style="white-space:nowrap"><i class="v">μ</i> + <i class="v">μ</i><sup>2</sup>/<i class="v">κ</i></span>. A larger size parameter <i class="v">κ</i> at the same mean <i class="v">μ</i> means less overdispersion, which fits the narrower distribution in step 1.</p>
+              <dl class="readout">
+                <div><dt>Concept value</dt><dd>16.2</dd></div>
+                <div class="orange"><dt>Size link</dt><dd>positive</dd></div>
+                <div class="blue"><dt>Mean link</dt><dd>≈ 0</dd></div>
+              </dl>
+              <p class="note">Contributions are exact on the link scale. Effects on the distribution parameters follow from the monotone link functions.</p>
+              <div class="pager">
+                <button type="button" data-go="prev">Back</button>
+                <a href="#results">Continue to the results</a>
+              </div>
+            </div>
+          </article>
+        </div>
+        <p class="hint">With a step selected, <kbd>←</kbd> and <kbd>→</kbd> switch steps; <kbd>Home</kbd> and <kbd>End</kbd> jump to the first and last step.</p>
+      </div>
+
+      <p class="caveat">The report describes the model's computation, not causal effects of past events. Concept numbers carry no fixed meaning; on real data, concept labels are descriptive proxies.</p>
+    </div>
+  </section>
+
+  <section class="section results" id="results" aria-labelledby="results-title">
+    <div class="wrap">
+      <p class="kicker">Results</p>
+      <h2 id="results-title">Forecast quality and explanation recovery</h2>
+      <p class="section-lede">The evaluation covers eleven dynamic-graph datasets: two private e-scooter OD systems, six public bike-share and taxi OD datasets, and public electricity, air-quality and renewable-generation data. Baselines include DeepAR, STZINB-GNN, NGBoost, LightGBM, XGBoost, AGCRN, STAEformer and PDFormer.</p>
+      <dl class="stats">
+        <div><dt>datasets with the best or tied-best CRPS among models that learn a predictive distribution</dt><dd>10 of 11</dd></div>
+        <div><dt>datasets with the best or tied-best NLL in the same comparison</dt><dd>9 of 11</dd></div>
+        <div><dt>R² within this margin of the strongest point-forecast baseline, on all eleven datasets</dt><dd>0.05</dd></div>
+      </dl>
+      <div class="findings">
+        <article>
+          <h3>Distribution scores</h3>
+          <p>NLL and CRPS are strictly proper scores for full predictive distributions. A dataset-level sign test finds a significant CRPS advantage for RouteNAM (10 of 11, p = 0.012); the NLL advantage (9 of 11, p = 0.065) misses the significance threshold. On point error (MAE), point-forecast baselines remain competitive.</p>
+        </article>
+        <article>
+          <h3>Controlled ablations</h3>
+          <p>On three real datasets, removing the latent source layer raises NLL and CRPS by 11.8% and 19.4%. Uniform routing over the same sources narrows the increase to 0.4% and 4.2%, so in these comparisons learned routing improves on uniform pooling. Removing the lag correction and persistence path together raises MAE by 24.7%.</p>
+        </article>
+        <article>
+          <h3>Synthetic ground truth</h3>
+          <p>A synthetic benchmark plants sources, concepts, effects and uncertainty signals, so explanation recovery can be measured directly. Compared with a separate additive model, RouteNAM puts more excess mass on planted sources (0.344 vs. 0.285) but recovers concepts and effects less well (correlation 0.706/0.622 vs. 0.816/0.790). The paper reads this as a trade-off between source recovery and concept/effect recovery; the two configurations differ in capacity and budget.</p>
+        </article>
+        <article>
+          <h3>Deliberate trade-offs</h3>
+          <p>Deterministic weights or a generic MLP head improve some averaged real-data scores. The full model accepts this cost to keep variational parameter uncertainty and the exact additive decomposition.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section limits" id="limits" aria-labelledby="limits-title">
+    <div class="wrap">
+      <p class="kicker">Limits</p>
+      <h2 id="limits-title">What the report does not show</h2>
+      <ul>
+        <li>Source attribution and additive contributions are model-internal quantities, not causal effects.</li>
+        <li>Latent concepts have no fixed order and no unique meaning. Synthetic recovery is scored after permutation matching and does not establish unique identification.</li>
+        <li>Posterior-state uncertainty responds differently across the tested distribution shifts and partly follows the count scale. RouteNAM is not validated as a general novelty detector.</li>
+        <li>The comparison does not include larger pretrained forecasters, and larger graphs may require batching or hierarchical source grouping.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer"><div class="wrap">RouteNAM · ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD 2027)</div></footer>
+<script src="routenam.js"></script>
+</body>
+</html>

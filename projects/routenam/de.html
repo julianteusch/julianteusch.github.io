@@ -1,7 +1,303 @@
 <!doctype html>
-<html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RouteNAM | KDD 2027</title>
-<style>*{box-sizing:border-box}body{margin:0;color:#192c32;font:17px/1.55 system-ui}header,main,footer{max-width:1140px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;border-bottom:1px solid #d2dedd}a{color:#14665d}h1{font-size:3.2rem;margin:0}h2{line-height:1.2}section{margin:46px 0}small{color:#24665e;font-weight:700}figure{margin:0;min-width:0}img{width:100%;display:block}figcaption{font-size:.95rem}.plots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.plots figure{border-top:3px solid #23786c;padding-top:12px}.plots figure:nth-child(2){border-color:#a74d28}.plots figure:nth-child(3){border-color:#426594}.plots img{height:220px;object-fit:contain}.intro{max-width:780px;font-size:1.2rem}.result{padding:26px;background:#eaf4f0}.result b{font-size:2.1rem}footer{border-top:1px solid #ccc}@media(max-width:720px){.plots{grid-template-columns:1fr}.plots img{height:auto}h1{font-size:2.6rem}}</style>
-<header><a href="../../">Julian Teusch</a><nav><a href="./" lang="en">EN</a> · <a href="de.html" lang="de">DE</a></nav></header><main><section><small>KDD 2027 · Angenommen</small><h1>RouteNAM</h1><h2>Source-Attributed Additive Probabilistic Forecasting on Dynamic Graphs</h2><p>Julian Teusch · Sören Schleibaum · Monika Sester · Sven Hartmann</p><p class="intro">Zwei Prognosen können dieselbe Nachfrage erwarten und sich dennoch in ihrer Unsicherheit unterscheiden. RouteNAM zeigt, welche vergangenen Graphzustände das Modell nutzt und wie seine gelernten Konzepte die Prognoseverteilung verändern.</p></section>
-<section><small>NYC Yellow Taxi · 2024-03-19 · 18:00–19:00</small><h2>Eine Zone, eine Stunde: Woher kommt die engere Prognose?</h2><div class="plots"><figure><small>01</small><h3>Vergangene Zustände</h3><a href="fig2_nyc_sources.png"><img src="fig2_nyc_sources.png" alt="Vergangene Zustände: NYC Yellow Taxi"></a><figcaption>Von 46 möglichen Zuständen nutzt Konzept 11 vor allem dieselbe Zone vier Stunden zuvor.</figcaption></figure><figure><small>02</small><h3>Parametereffekte</h3><a href="fig2_nyc_effect_curve.png"><img src="fig2_nyc_effect_curve.png" alt="Parametereffekte: NYC Yellow Taxi"></a><figcaption>Beim markierten Konzeptwert (16,2) steigt der Größenparameter; die erwartete Nachfrage ändert sich kaum.</figcaption></figure><figure><small>03</small><h3>Prognoseverteilung</h3><a href="fig2_nyc_distribution.png"><img src="fig2_nyc_distribution.png" alt="Prognoseverteilung: NYC Yellow Taxi"></a><figcaption>Bei sonst gleichen Modelltermen wird die bedingte Verteilung gegenüber dem Nullreferenzwert schmaler. Die später beobachteten 634 Abholungen dienen nur zum Vergleich.</figcaption></figure></div></section>
-<section class="result"><b>10 / 11</b><p>Auf zehn von elf Datensätzen erzielte RouteNAM unter den Modellen mit gelernter Prognoseverteilung den besten Continuous Ranked Probability Score (CRPS). Dieses Maß bewertet die gesamte Verteilung, nicht nur ihren Mittelwert.</p></section>
-<section><h2>Wie RouteNAM eine Prognose berechnet</h2><a href="routenam_architecture.png"><img src="routenam_architecture.png" alt="RouteNAM: graph encoder, source posterior, additive distributional head"></a><p>Die Zuordnung beschreibt die Berechnung des Modells, keine kausale Wirkung vergangener Ereignisse.</p></section></main><footer>RouteNAM · ACM SIGKDD 2027</footer></html>
+<html lang="de" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RouteNAM | KDD 2027</title>
+  <meta name="description" content="RouteNAM ist ein probabilistisches Prognosemodell für dynamische Graphen, dessen Erklärung Teil der Vorwärtsrechnung ist (KDD 2027). Kurzüberblick mit interaktiver Fallstudie zu New Yorker Taxis.">
+  <link rel="alternate" hreflang="en" href="./">
+  <link rel="alternate" hreflang="de" href="de.html">
+  <link rel="stylesheet" href="routenam.css">
+  <script>document.documentElement.className = 'js';</script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="home" href="../../">Julian Teusch</a>
+    <nav class="page-nav" aria-label="Abschnitte">
+      <a href="#idea">Idee</a>
+      <a href="#model">Modell</a>
+      <a href="#case">NYC-Fall</a>
+      <a href="#results">Ergebnisse</a>
+      <a href="#limits">Grenzen</a>
+    </nav>
+    <nav class="lang" aria-label="Sprache">
+      <a href="./" lang="en" hreflang="en">EN</a>
+      <a href="de.html" lang="de" hreflang="de" aria-current="page">DE</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="title">
+    <div class="wrap">
+      <div>
+        <p class="kicker">KDD 2027 · Angenommenes Paper</p>
+        <h1 id="title">RouteNAM</h1>
+        <p class="subtitle" lang="en">Source-Attributed Additive Probabilistic Forecasting on Dynamic Graphs</p>
+        <p class="authors">Julian Teusch · Sören Schleibaum · Monika Sester · Sven Hartmann</p>
+        <div class="lede">
+          <p>Prognosen auf dynamischen Graphen stützen operative Entscheidungen in Mobilität, Umweltmonitoring und Energiesystemen. Genauigkeit allein reicht dort nicht: Betreiber brauchen auch die Unsicherheit der Prognose und eine überprüfbare Auskunft darüber, welche vergangenen Graphzustände das Modell in jede einzelne Prognose geleitet hat.</p>
+          <p>RouteNAM ist ein probabilistisches Prognosemodell für dynamische Graphen, dessen Erklärung Teil der Vorwärtsrechnung ist. Der Name verbindet zielspezifische Quellenzuordnung (<em>Route</em>) mit einem neuronalen additiven Modell (<em>NAM</em>), das die Parameter der Prognoseverteilung bestimmt.</p>
+        </div>
+      </div>
+      <aside class="returns" aria-labelledby="returns-title">
+        <h2 id="returns-title">Für jede Prognose liefert dieselbe Vorwärtsrechnung</h2>
+        <ul>
+          <li>eine Prognoseverteilung, für Zählwerte eine negative Binomialverteilung oder ihre nullinflationierte Variante</li>
+          <li>eine Quellenzuordnung: Wahrscheinlichkeiten über mögliche vergangene Knoten-Zeit-Zustände</li>
+          <li>exakte, vorzeichenbehaftete Beiträge jedes Konzepts zu jedem Verteilungsparameter auf der Link-Skala</li>
+          <li>den Beitrag einer gelernten Lag-Korrektur und eines über ein Gate gesteuerten Persistenzpfads</li>
+          <li>die Unsicherheit der posterioren Vorhersage, aufgeteilt in einen aleatorischen und einen epistemischen Anteil</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section idea" id="idea" aria-labelledby="idea-title">
+    <div class="wrap">
+      <p class="kicker">Die Idee</p>
+      <h2 id="idea-title">Drei Fragen an eine Prognose</h2>
+      <p class="section-lede">Ein Prognosemodell für dynamische Graphen sagt für jeden Knoten den nächsten Wert voraus: Abholungen in einer Taxizone, einen Sensormesswert, die Last einer Stromzeitreihe. Für eine einzelne Zielgröße trennt das Paper drei Fragen, die oft vermischt werden. RouteNAM beantwortet jede davon aus Größen seiner eigenen Berechnung und nicht über eine Maske, die erst nach der Vorhersage angepasst wird.</p>
+      <ol class="questions">
+        <li>
+          <span class="q-num" aria-hidden="true">1</span>
+          <h3>Welche Verteilung?</h3>
+          <p>RouteNAM sagt eine vollständige Verteilung der Zielgröße voraus. Bei Zählwerten sind ihre Parameter ein Mittelwert, ein Größenparameter (inverse Dispersion) und bei nullinflationierten Daten eine Wahrscheinlichkeit für zusätzliche Nullen. Bei stetigen Daten sind es Lage und Skala.</p>
+        </li>
+        <li>
+          <span class="q-num" aria-hidden="true">2</span>
+          <h3>Welche vergangenen Zustände?</h3>
+          <p>Für jede Zielgröße und jedes latente Konzept verteilt ein kategorialer Quellen-Posterior Wahrscheinlichkeiten auf mögliche Zustände im Verlaufsfenster, etwa auf dieselbe Zone zu früheren Stunden oder auf Zonen, die über Start-Ziel-Flüsse verbunden sind.</p>
+        </li>
+        <li>
+          <span class="q-num" aria-hidden="true">3</span>
+          <h3>Welche Parameter ändern sich?</h3>
+          <p>Jedes Konzept wirkt über eine gelernte Kurve je Verteilungsparameter. Die Beiträge addieren sich auf der Link-Skala exakt, daher zeigt der Bericht, ob ein Konzept den Mittelwert, die Dispersion oder die Nullinflation verändert.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section method" id="model" aria-labelledby="model-title">
+    <div class="wrap">
+      <p class="kicker">Modell</p>
+      <h2 id="model-title">Wie RouteNAM eine Prognose berechnet</h2>
+      <p class="section-lede">Die Vorwärtsrechnung hat drei Teile. Die eingekreisten Nummern im Diagramm zeigen, wo jede der drei Fragen beantwortet wird.</p>
+      <ol class="stages">
+        <li>
+          <span class="tag">Encoder</span>
+          <h3>Relationaler Graph-Encoder</h3>
+          <p>Aus dem Verlaufsfenster (bei den Start-Ziel-Datensätzen vier stündliche Momentaufnahmen) wird ein Graph aus Knoten-Zeit-Zuständen mit Eigen-, Zeit- und gerichteten Flusskanten. Message Passing mit einem gelernten Gate je Relationstyp kodiert jeden Zustand.</p>
+        </li>
+        <li>
+          <span class="tag">Route · Frage 2</span>
+          <h3>Variationaler Quellen-Posterior</h3>
+          <p>Für Zielgröße <i class="v">i</i> und Konzept <i class="v">k</i> wählt eine latente Quellvariable einen Zustand <i class="v">u</i> aus der Kandidatenmenge. Ihre Wahrscheinlichkeiten <i class="v">α</i><sub><i>u→i,k</i></sub> bilden die Quellenzuordnung. Der Konzeptwert ist eine Gauß-Mischung über die Quellen:</p>
+          <p class="formula"><i>C</i><sub><i>i,k</i></sub> ~ Σ<sub><i>u</i></sub> <i>α</i><sub><i>u→i,k</i></sub> 𝒩(<i>m</i><sub><i>u,k</i></sub>, <i>s</i><sup>2</sup><sub><i>u,k</i></sub>)</p>
+          <p>Das Paper nennt diese gelernten skalaren Zusammenfassungen latente Verteilungskonzepte. Es nimmt nicht an, dass sie von Menschen benannten Konzepten entsprechen.</p>
+        </li>
+        <li>
+          <span class="tag">NAM · Fragen 3 und 1</span>
+          <h3>Additiver Verteilungskopf</h3>
+          <p>Jeder Verteilungsparameter <i class="v">p</i> erhält einen additiven Prädiktor auf seiner Link-Skala:</p>
+          <p class="formula"><i>η</i><sub><i>i,p</i></sub> = <i>b̃</i><sub><i>p</i></sub> + Σ<sub><i>k</i></sub> <i>g̃</i><sub><i>k,p</i></sub>(<i>C</i><sub><i>i,k</i></sub>) + Lag- und Persistenzterme</p>
+          <p>Lag- und Persistenzterme wirken nur auf den Mittelwert. Jeder Effekt ist bei null verankert, <i class="v">g̃</i>(<i class="v">c</i>) = <i class="v">g</i>(<i class="v">c</i>) − <i class="v">g</i>(0). Das legt die additive Konstante fest, ohne eine Prognose zu ändern. Link-Funktionen bilden <i class="v">η</i> auf die Verteilungsparameter ab.</p>
+        </li>
+      </ol>
+      <figure class="arch" tabindex="0" aria-label="Architekturdiagramm von RouteNAM (auf kleinen Bildschirmen seitlich scrollbar)">
+        <a href="routenam_architecture.png"><img src="routenam_architecture.png" width="1500" height="345" alt="Vorwärtsrechnung von RouteNAM: Verlaufsfenster, Graph-Encoder, dann je Konzept Quellenwahl, skalares Konzept und Formfunktionen, danach Addition auf der Link-Skala und bedingte Verteilung. Eingekreiste Markierungen: 2, welche vergangenen Zustände, an der Quellenwahl; 3, welche Parameter ändern sich, an den Formfunktionen; 1, welche Verteilung, an der Ausgabe."></a>
+        <figcaption>Relationales Message Passing mit relationsspezifischen Gates kodiert den beobachteten Verlauf. Für jede Zielgröße und jedes Konzept gewichtet ein latenter Quellen-Posterior die kodierten Knoten-Zeit-Zustände. Die daraus gebildeten Konzepte speisen einen additiven Verteilungskopf mit zerlegbaren Effekten auf der Link-Skala, einer gelernten Lag-Korrektur und einem über ein Gate gesteuerten Persistenzpfad. Diagramm auswählen, um es in voller Größe zu öffnen (Beschriftung auf Englisch).</figcaption>
+      </figure>
+      <p class="method-note">Das Modell wird variational trainiert, mit bayesschen Gewichten im Quellen-Scorer und in den Effektnetzen. Nach dem Satz der totalen Varianz zerfällt die Prognosevarianz in aleatorische Unsicherheit aus der Likelihood und epistemische Unsicherheit aus der posterioren Variation von Quellen, Konzepten und Gewichten.</p>
+    </div>
+  </section>
+
+  <section class="section case" id="case" aria-labelledby="case-title">
+    <div class="wrap">
+      <div class="case-intro">
+        <div>
+          <p class="kicker">Fallstudie · NYC Yellow Taxi</p>
+          <h2 id="case-title">Eine Zone, eine Stunde: Welches Konzept macht die Prognose schmaler?</h2>
+          <p>Das Paper zeigt den lokalen Bericht an einer öffentlichen Prognose für New Yorker Yellow Taxis. Wir verfolgen ein latentes Konzept, Konzept 11, in drei Schritten durch diesen Bericht: was es an der Prognoseverteilung ändert, welchen vergangenen Zustand es liest und wie es die einzelnen Verteilungsparameter verschiebt.</p>
+        </div>
+        <dl class="context">
+          <dt>Daten</dt><dd><span lang="en">NYC Yellow Taxi</span>, öffentlich</dd>
+          <dt>Zielgröße</dt><dd>Abholungen in einer Zone, nächste Stunde</dd>
+          <dt>Prognosestunde</dt><dd>19.03.2024, 18:00–19:00</dd>
+          <dt>Verteilung</dt><dd>Nullinflationierte negative Binomialverteilung</dd>
+        </dl>
+      </div>
+
+      <div class="steps" data-steps>
+        <div class="trace-wrap">
+          <p class="trace-title" id="trace-title">Rechenweg von Konzept 11 in dieser Prognose</p>
+          <ol class="trace" aria-labelledby="trace-title">
+            <li data-trace-node="source">
+              <span class="t-label">Quelle</span>
+              <span class="t-value blue">Eigene Zone, 4 h zuvor</span>
+              <span class="t-sub">α = 0,916</span>
+            </li>
+            <li data-trace-node="concept">
+              <span class="t-label">Konzept 11</span>
+              <span class="t-value">c = 16,2</span>
+              <span class="t-sub">Referenzwert c = 0</span>
+            </li>
+            <li data-trace-node="effect">
+              <span class="t-label">Effekte auf der Link-Skala</span>
+              <span class="t-value"><span class="orange">Größe steigt</span>, <span class="blue">Mittelwert ≈ 0</span></span>
+              <span class="t-sub">Zero-Inflation-Logit sinkt</span>
+            </li>
+            <li data-trace-node="dist">
+              <span class="t-label">Prognoseverteilung</span>
+              <span class="t-value">Standardabw. 124 statt 187</span>
+              <span class="t-sub">Mittelwert in beiden Fällen 584,4</span>
+            </li>
+          </ol>
+        </div>
+
+        <div class="stepper" role="tablist" aria-label="Schritte der Fallstudie">
+          <button class="tab" role="tab" id="nyc-tab-1" aria-controls="nyc-step-1" aria-selected="true">
+            <span class="num" aria-hidden="true">1</span>
+            <span class="label">Verteilung</span>
+            <span class="question">Welche Verteilung?</span>
+          </button>
+          <button class="tab" role="tab" id="nyc-tab-2" aria-controls="nyc-step-2" aria-selected="false" tabindex="-1">
+            <span class="num" aria-hidden="true">2</span>
+            <span class="label">Quelle, 4 h zuvor</span>
+            <span class="question">Welche vergangenen Zustände?</span>
+          </button>
+          <button class="tab" role="tab" id="nyc-tab-3" aria-controls="nyc-step-3" aria-selected="false" tabindex="-1">
+            <span class="num" aria-hidden="true">3</span>
+            <span class="label">Parametereffekt</span>
+            <span class="question">Welche Parameter ändern sich?</span>
+          </button>
+        </div>
+        <div class="progress" aria-hidden="true"><span></span></div>
+
+        <div class="panels">
+          <article class="panel" role="tabpanel" id="nyc-step-1" aria-labelledby="nyc-tab-1" tabindex="0" data-trace="dist">
+            <figure>
+              <a href="fig2_nyc_distribution.png"><img src="fig2_nyc_distribution.png" width="1500" height="1105" alt="Prognoseverteilung der Taxi-Abholungen in der nächsten Stunde. Durchgezogene blaue Kurve, mit Konzept 11: Standardabweichung 124. Gestrichelte orange Kurve, Konzept 11 am Referenzwert: Standardabweichung 187. Beide Mittelwerte betragen 584,4. Ein Dreieck markiert den beobachteten Wert."></a>
+              <figcaption>Abbildung auswählen, um sie in voller Größe zu öffnen (Beschriftung auf Englisch).</figcaption>
+            </figure>
+            <div class="explain">
+              <p class="step-count">Schritt 1 von 3</p>
+              <h3>Gleicher Mittelwert, schmalere Verteilung</h3>
+              <p>Die Abbildung vergleicht zwei Fassungen derselben Prognose. Die durchgezogene Kurve verwendet Konzept 11 mit seinem Wert in diesem Fall. Die gestrichelte Kurve setzt Konzept 11 auf seinen Nullreferenzwert und hält alle anderen Terme fest. Beide haben einen Mittelwert von 584,4 Abholungen, doch die Standardabweichung sinkt von 187 auf 124.</p>
+              <dl class="readout">
+                <div class="blue"><dt>Standardabw. mit Konzept 11</dt><dd>124</dd></div>
+                <div class="orange"><dt>Standardabw. am Referenzwert</dt><dd>187</dd></div>
+                <div><dt>Mittelwert, beide Kurven</dt><dd>584,4</dd></div>
+              </dl>
+              <p class="note">Das Dreieck markiert die 634 später beobachteten Abholungen. Dieser Wert liegt nach dem Eingabefenster und gehört nicht zur Modelleingabe.</p>
+              <div class="pager">
+                <button type="button" class="primary" data-go="next">Weiter: Welcher vergangene Zustand?</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel" role="tabpanel" id="nyc-step-2" aria-labelledby="nyc-tab-2" tabindex="0" data-trace="source concept">
+            <figure>
+              <a href="fig2_nyc_sources.png"><img src="fig2_nyc_sources.png" width="1500" height="1105" alt="Quellenwahrscheinlichkeiten von Konzept 11. Eigene Zone, 4 Stunden zuvor: 0,916. Eigene Zone, 3 Stunden zuvor: 0,078. Zone 226 über Start-Ziel-Fluss, 1 Stunde zuvor: 0,004. 43 weitere mögliche Zustände: 0,002."></a>
+              <figcaption>Abbildung auswählen, um sie in voller Größe zu öffnen (Beschriftung auf Englisch).</figcaption>
+            </figure>
+            <div class="explain">
+              <p class="step-count">Schritt 2 von 3</p>
+              <h3>Dieselbe Zone, vier Stunden zuvor</h3>
+              <p>Für diese Zielgröße stehen Konzept 11 46 mögliche Zustände zur Wahl. Sein Quellen-Posterior legt 0,916 der Wahrscheinlichkeit auf den Zustand derselben Zone vier Stunden zuvor und 0,078 auf den Zustand drei Stunden zuvor. Auf den eigenen Verlauf der Zone entfallen damit zusammen 0,994; Zone 226, über einen Start-Ziel-Fluss verbunden, erhält 0,004.</p>
+              <p>Diese Summen sind exakt: Die Wahrscheinlichkeiten gehören zu einer latenten Variable im Modell. Für eine Gruppe wie eine Zone oder einen Lag ergibt ihre Summe die Wahrscheinlichkeit, dass die Quelle in diese Gruppe fällt.</p>
+              <dl class="readout">
+                <div class="blue"><dt>Eigene Zone, 4 h zuvor</dt><dd>0,916</dd></div>
+                <div class="blue"><dt>Eigene Zone, 3 h zuvor</dt><dd>0,078</dd></div>
+                <div><dt>Zone 226 (Start-Ziel-Fluss), 1 h zuvor</dt><dd>0,004</dd></div>
+                <div><dt>43 weitere mögliche Zustände</dt><dd>0,002</dd></div>
+              </dl>
+              <p class="note">Die Quellenzuordnung beschreibt, wie das Modell kodierte Zustände in Konzept 11 leitet. Sie misst keine kausale Wirkung vergangener Nachfrage.</p>
+              <div class="pager">
+                <button type="button" data-go="prev">Zurück</button>
+                <button type="button" class="primary" data-go="next">Weiter: Welche Parameter ändern sich?</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel" role="tabpanel" id="nyc-step-3" aria-labelledby="nyc-tab-3" tabindex="0" data-trace="concept effect">
+            <figure>
+              <a href="fig2_nyc_effect_curve.png"><img src="fig2_nyc_effect_curve.png" width="1500" height="1105" alt="Bei null verankerte Formfunktionen von Konzept 11 über dem Konzeptwert. Der Mittelwert-Link bleibt nahe null, der Größen-Link steigt und der Zero-Inflation-Logit fällt. Eine gepunktete Linie markiert den Wert dieses Falls."></a>
+              <figcaption>Abbildung auswählen, um sie in voller Größe zu öffnen (Beschriftung auf Englisch).</figcaption>
+            </figure>
+            <div class="explain">
+              <p class="step-count">Schritt 3 von 3</p>
+              <h3>Der Größenparameter ändert sich, der Mittelwert kaum</h3>
+              <p>Konzept 11 wirkt über eine gelernte Kurve je Verteilungsparameter, gemessen relativ zum Referenzwert c = 0. Beim Konzeptwert dieses Falls, 16,2 (gepunktete Linie), ist der Größen-Link deutlich positiv und der Zero-Inflation-Logit negativ. Der Mittelwert-Link bleibt nahe null.</p>
+              <p>Im negativ-binomialen Teil des Modells beträgt die Varianz <span style="white-space:nowrap"><i class="v">μ</i> + <i class="v">μ</i><sup>2</sup>/<i class="v">κ</i></span>. Ein größerer Größenparameter <i class="v">κ</i> bei gleichem Mittelwert <i class="v">μ</i> bedeutet weniger Überdispersion; das passt zur schmaleren Verteilung aus Schritt 1.</p>
+              <dl class="readout">
+                <div><dt>Konzeptwert</dt><dd>16,2</dd></div>
+                <div class="orange"><dt>Größen-Link</dt><dd>positiv</dd></div>
+                <div class="blue"><dt>Mittelwert-Link</dt><dd>≈ 0</dd></div>
+              </dl>
+              <p class="note">Die Beiträge sind auf der Link-Skala exakt. Die Wirkung auf die Verteilungsparameter folgt aus den monotonen Link-Funktionen.</p>
+              <div class="pager">
+                <button type="button" data-go="prev">Zurück</button>
+                <a href="#results">Weiter zu den Ergebnissen</a>
+              </div>
+            </div>
+          </article>
+        </div>
+        <p class="hint">Ist ein Schritt ausgewählt, wechseln <kbd>←</kbd> und <kbd>→</kbd> zwischen den Schritten; <kbd>Pos1</kbd> und <kbd>Ende</kbd> springen zum ersten und letzten Schritt.</p>
+      </div>
+
+      <p class="caveat">Der Bericht beschreibt die Berechnung des Modells, keine kausalen Wirkungen vergangener Ereignisse. Konzeptnummern haben keine feste Bedeutung; auf realen Daten sind Konzeptbezeichnungen beschreibende Hilfsnamen.</p>
+    </div>
+  </section>
+
+  <section class="section results" id="results" aria-labelledby="results-title">
+    <div class="wrap">
+      <p class="kicker">Ergebnisse</p>
+      <h2 id="results-title">Prognosegüte und Wiederfinden der Erklärung</h2>
+      <p class="section-lede">Die Evaluation umfasst elf Datensätze auf dynamischen Graphen: zwei private E-Scooter-Systeme mit Start-Ziel-Daten, sechs öffentliche Start-Ziel-Datensätze aus Bikesharing und Taxiverkehr sowie öffentliche Daten zu Stromlast, Luftqualität und erneuerbarer Erzeugung. Zu den Vergleichsmodellen gehören DeepAR, STZINB-GNN, NGBoost, LightGBM, XGBoost, AGCRN, STAEformer und PDFormer.</p>
+      <dl class="stats">
+        <div><dt>Datensätze mit dem besten oder gleichauf besten CRPS unter Modellen mit gelernter Prognoseverteilung</dt><dd>10 von 11</dd></div>
+        <div><dt>Datensätze mit der besten oder gleichauf besten NLL im selben Vergleich</dt><dd>9 von 11</dd></div>
+        <div><dt>höchstens dieser Abstand im R² zum stärksten Punktprognose-Modell, auf allen elf Datensätzen</dt><dd>0,05</dd></div>
+      </dl>
+      <div class="findings">
+        <article>
+          <h3>Bewertung der Verteilung</h3>
+          <p>NLL und CRPS sind strikt echte Bewertungsregeln (<span lang="en">strictly proper scoring rules</span>) für vollständige Prognoseverteilungen. Ein Vorzeichentest über die Datensätze zeigt einen signifikanten CRPS-Vorteil für RouteNAM (10 von 11, p = 0,012); der NLL-Vorteil (9 von 11, p = 0,065) verfehlt die Signifikanzschwelle. Beim Punktfehler (MAE) bleiben die Punktprognose-Modelle konkurrenzfähig.</p>
+        </article>
+        <article>
+          <h3>Kontrollierte Ablationen</h3>
+          <p>Auf drei realen Datensätzen steigen NLL und CRPS ohne die latente Quellenschicht um 11,8 % und 19,4 %. Mit gleichverteilter Zuordnung über dieselben Quellen schrumpft der Anstieg auf 0,4 % und 4,2 %; in diesen Vergleichen ist die gelernte Zuordnung also besser als gleichmäßiges Mitteln. Ohne Lag-Korrektur und Persistenzpfad steigt der MAE um 24,7 %.</p>
+        </article>
+        <article>
+          <h3>Synthetische Ground Truth</h3>
+          <p>Ein synthetischer Benchmark legt Quellen, Konzepte, Effekte und Unsicherheitssignale fest, sodass sich das Wiederfinden der Erklärung direkt messen lässt. Gegenüber einem separaten additiven Modell legt RouteNAM mehr Zusatzmasse auf die vorgegebenen Quellen (0,344 gegenüber 0,285), findet Konzepte und Effekte aber schlechter wieder (Korrelation 0,706/0,622 gegenüber 0,816/0,790). Das Paper deutet dies als Zielkonflikt zwischen Quellen und Konzepten/Effekten; beide Konfigurationen unterscheiden sich in Kapazität und Budget.</p>
+        </article>
+        <article>
+          <h3>Bewusste Zielkonflikte</h3>
+          <p>Deterministische Gewichte oder ein generischer MLP-Kopf verbessern einige gemittelte Werte auf realen Daten. Das vollständige Modell nimmt das in Kauf, um variationale Parameterunsicherheit und die exakte additive Zerlegung zu behalten.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section limits" id="limits" aria-labelledby="limits-title">
+    <div class="wrap">
+      <p class="kicker">Grenzen</p>
+      <h2 id="limits-title">Was der Bericht nicht zeigt</h2>
+      <ul>
+        <li>Quellenzuordnung und additive Beiträge sind modellinterne Größen, keine kausalen Wirkungen.</li>
+        <li>Latente Konzepte haben keine feste Reihenfolge und keine eindeutige Bedeutung. Das Wiederfinden auf synthetischen Daten wird nach Permutationsabgleich bewertet und belegt keine eindeutige Identifizierbarkeit.</li>
+        <li>Die posteriore Zustandsunsicherheit reagiert auf die getesteten Verteilungsverschiebungen unterschiedlich und folgt teilweise der Größenordnung der Zählwerte. RouteNAM ist nicht als allgemeiner Neuheitsdetektor validiert.</li>
+        <li>Größere vortrainierte Prognosemodelle sind nicht im Vergleich enthalten, und größere Graphen erfordern womöglich Batching oder eine hierarchische Gruppierung der Quellen.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer"><div class="wrap">RouteNAM · <span lang="en">ACM SIGKDD Conference on Knowledge Discovery and Data Mining</span> (KDD 2027)</div></footer>
+<script src="routenam.js"></script>
+</body>
+</html>
