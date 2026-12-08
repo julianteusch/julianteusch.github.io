@@ -1,6 +1,6 @@
 const translations = {
   en: {
-    "projects.fvr.summary": "Common evidence and explicit selection rules for auditable urban station planning. Accepted at UrbanAI 2026.",
+    "projects.fvr.summary": "Common evidence and explicit selection rules for auditable urban station planning. Published at UrbanAI 2026 (ACM SIGSPATIAL).",
     "fvr.nav.contract": "Contract",
     "fvr.nav.evidence": "Evidence",
     "fvr.status": "UrbanAI 2026 · ACM SIGSPATIAL workshop · Published",
@@ -57,7 +57,7 @@ const translations = {
     "nav.contact": "Contact",
     "about.kicker": "About",
     "about.heading": "About Me",
-    "about.first": "I am a researcher at the Institute of Informatics at Clausthal University of Technology. My work focuses on machine learning, optimization, causal policy evaluation, geospatial analytics, reinforcement learning, and auditability for operational decision support.",
+    "about.first": "My research focuses on machine learning, optimization, causal policy evaluation, geospatial analytics, reinforcement learning, and auditability for operational decision support.",
     "about.second": "Shared micromobility, particularly e-scooter systems, provides the empirical setting for much of this work. I study how urban mobility platforms can be predicted, planned, governed, and evaluated when decisions have to respect both operational goals and regulatory constraints.",
     "bio.kicker": "Short Bio",
     "bio.heading": "Short Bio",
@@ -67,10 +67,22 @@ const translations = {
     "projects.heading": "Projects",
     "projects.sparc.summary": "Single-pass, structured and calibrated uncertainty for human motion forecasting. Published in ECCV 2026.",
     "projects.sparc.open": "Explore project",
-    "projects.clipper.summary": "Replayable, constraint-exact spatial coverage planning under repeated policy edits. Accepted at ACM SIGSPATIAL 2026.",
+    "projects.clipper.summary": "Replayable, constraint-exact spatial coverage planning under repeated policy edits. Published at ACM SIGSPATIAL 2026.",
     "projects.clipper.open": "Explore project",
     "projects.tre.summary": "Strategic placement of parking, charging and battery-swapping facilities with deep reinforcement learning.",
     "projects.tre.open": "Explore project",
+    "projects.routenam.summary": "Source-attributed additive probabilistic forecasting on dynamic graphs. Accepted at KDD 2027.",
+    "projects.routenam.open": "Explore project",
+    "projects.fvr.open": "Explore project",
+    "news.kicker": "News",
+    "news.heading": "News",
+    "news.routenam.date": "Nov 2026",
+    "news.routenam": "<a href=\"projects/routenam/\">RouteNAM</a> was accepted at KDD 2027.",
+    "news.sigspatial.date": "Nov 2026",
+    "news.sigspatial": "Three papers published at ACM SIGSPATIAL 2026: <a href=\"projects/clipper/\">CLIPPER</a> (Research Track), CLIPPER Beyond Shortlisting (SpatialConnect) and <a href=\"projects/freeze-validate-report/\">Freeze, Validate, Report</a> (UrbanAI).",
+    "news.sparc.date": "Sep 2026",
+    "news.sparc": "<a href=\"projects/sparc/\">SPARC</a> was published at ECCV 2026.",
+    "footer.privacy": "Privacy",
     "inpress.kicker": "Published",
     "inpress.heading": "Published",
     "inpress.clipper.meta": "ACM SIGSPATIAL 2026 · Research Track · Published",
@@ -335,7 +347,7 @@ const translations = {
     "sparc.citation.text": "Sakif Hossain*, Julian Teusch*, and Jörg P. Müller. SPARC: Single-Pass Scaling for Motion Forecasting with Conformal Bayesian Last Layers. In Computer Vision – ECCV 2026, Lecture Notes in Computer Science, vol. 17011, pp. 94–112. Springer, 2026. https://doi.org/10.1007/978-3-032-37350-2_6. *Equal contribution.",
   },
   de: {
-    "projects.fvr.summary": "Gemeinsame Evidenz und explizite Auswahlregeln für nachvollziehbare urbane Stationsplanung. Angenommen bei UrbanAI 2026.",
+    "projects.fvr.summary": "Gemeinsame Evidenz und explizite Auswahlregeln für nachvollziehbare urbane Stationsplanung. Veröffentlicht bei UrbanAI 2026 (ACM SIGSPATIAL).",
     "fvr.nav.contract": "Evaluationsrahmen",
     "fvr.nav.evidence": "Ergebnisse",
     "fvr.status": "UrbanAI 2026 · ACM SIGSPATIAL Workshop · Veröffentlicht",
@@ -392,7 +404,7 @@ const translations = {
     "nav.contact": "Kontakt",
     "about.kicker": "Über mich",
     "about.heading": "Über mich",
-    "about.first": "Ich bin wissenschaftlicher Mitarbeiter am Institut für Informatik der Technischen Universität Clausthal. Meine Forschung konzentriert sich auf maschinelles Lernen, Optimierung, kausale Politikevaluation, Geodatenanalyse, Reinforcement Learning und Nachvollziehbarkeit für operative Entscheidungsunterstützung.",
+    "about.first": "Meine Forschung konzentriert sich auf maschinelles Lernen, Optimierung, kausale Politikevaluation, Geodatenanalyse, Reinforcement Learning und Nachvollziehbarkeit für operative Entscheidungsunterstützung.",
     "about.second": "Geteilte Mikromobilität, insbesondere E-Scooter-Systeme, bildet den empirischen Rahmen eines Großteils dieser Arbeit. Ich untersuche, wie urbane Mobilitätsplattformen prognostiziert, geplant, gesteuert und bewertet werden können, wenn Entscheidungen sowohl betriebliche Ziele als auch regulatorische Vorgaben berücksichtigen müssen.",
     "bio.kicker": "Kurzbiografie",
     "bio.heading": "Kurzbiografie",
@@ -402,10 +414,22 @@ const translations = {
     "projects.heading": "Projekte",
     "projects.sparc.summary": "Single-Pass, strukturierte und kalibrierte Unsicherheit für die Vorhersage menschlicher Bewegungen. Veröffentlicht in den ECCV-Proceedings 2026.",
     "projects.sparc.open": "Projekt ansehen",
-    "projects.clipper.summary": "Replay-fähige, constraint-exakte räumliche Abdeckungsplanung unter wiederholten Policy-Änderungen. Angenommen bei ACM SIGSPATIAL 2026.",
+    "projects.clipper.summary": "Replay-fähige, constraint-exakte räumliche Abdeckungsplanung unter wiederholten Policy-Änderungen. Veröffentlicht bei ACM SIGSPATIAL 2026.",
     "projects.clipper.open": "Projekt ansehen",
     "projects.tre.summary": "Strategische Platzierung von Park-, Lade- und Batteriewechselanlagen mit Deep Reinforcement Learning.",
     "projects.tre.open": "Projekt ansehen",
+    "projects.routenam.summary": "Quellenattribuierte, additive probabilistische Prognosen auf dynamischen Graphen. Angenommen bei KDD 2027.",
+    "projects.routenam.open": "Projekt ansehen",
+    "projects.fvr.open": "Projekt ansehen",
+    "news.kicker": "Neuigkeiten",
+    "news.heading": "Neuigkeiten",
+    "news.routenam.date": "Nov. 2026",
+    "news.routenam": "<a href=\"projects/routenam/de.html\">RouteNAM</a> wurde bei KDD 2027 angenommen.",
+    "news.sigspatial.date": "Nov. 2026",
+    "news.sigspatial": "Drei Beiträge bei ACM SIGSPATIAL 2026 veröffentlicht: <a href=\"projects/clipper/\">CLIPPER</a> (Research Track), CLIPPER Beyond Shortlisting (SpatialConnect) und <a href=\"projects/freeze-validate-report/\">Freeze, Validate, Report</a> (UrbanAI).",
+    "news.sparc.date": "Sept. 2026",
+    "news.sparc": "<a href=\"projects/sparc/\">SPARC</a> wurde bei ECCV 2026 veröffentlicht.",
+    "footer.privacy": "Datenschutz",
     "inpress.kicker": "Veröffentlicht",
     "inpress.heading": "Veröffentlicht",
     "inpress.clipper.meta": "ACM SIGSPATIAL 2026 · Research Track · Published",
@@ -704,6 +728,10 @@ function applyLanguage(language, { persist = true, updateUrl = false } = {}) {
   document.querySelectorAll("[data-i18n]").forEach((element) => {
     const values = element.dataset.i18nValue ? { value: element.dataset.i18nValue } : undefined;
     element.textContent = translate(element.dataset.i18n, values);
+  });
+  // Trusted markup from this file only (e.g. links inside news items).
+  document.querySelectorAll("[data-i18n-html]").forEach((element) => {
+    element.innerHTML = translate(element.dataset.i18nHtml);
   });
   document.querySelectorAll("[data-i18n-aria-label]").forEach((element) => {
     element.setAttribute("aria-label", translate(element.dataset.i18nAriaLabel));

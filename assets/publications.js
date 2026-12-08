@@ -24,6 +24,8 @@ function renderPublications() {
   const meta = document.querySelector("[data-publications-meta]");
 
   if (publicationsFailedToLoad) {
+    // Keep the pre-rendered lists from index.html when the data file cannot be fetched.
+    if (list?.querySelector(".publication-item") || preprintsList?.querySelector(".publication-item")) return;
     if (list) list.innerHTML = `<li>${escapeHtml(localize("publications.error", "Publications could not be loaded right now."))}</li>`;
     if (preprintsList) preprintsList.innerHTML = `<li>${escapeHtml(localize("preprints.error", "Preprints could not be loaded right now."))}</li>`;
     if (meta) meta.textContent = "";
@@ -71,8 +73,15 @@ function renderPublication(publication) {
   ]
     .filter(Boolean)
     .join(", ");
-  const url = escapeAttribute(publication.page_url || publication.url || publication.doi || "#");
-  const doi = publication.doi ? `<a href="https://doi.org/${escapeAttribute(publication.doi)}">DOI</a>` : "";
+  const url = escapeAttribute(relativeToSite(publication.page_url || publication.url || "#"));
+  const links = [
+    publication.doi && `<a href="https://doi.org/${escapeAttribute(publication.doi)}">DOI</a>`,
+    !publication.doi && isArxiv(publication.url) && `<a href="${escapeAttribute(publication.url)}">arXiv</a>`,
+    ...(publication.links || []).map((link) => {
+      const label = link.key ? localize(link.key, link.label) : link.label;
+      return `<a href="${escapeAttribute(relativeToSite(link.href))}">${escapeHtml(label)}</a>`;
+    }),
+  ].filter(Boolean);
 
   return `
     <li class="publication-item">
@@ -80,10 +89,20 @@ function renderPublication(publication) {
       <div class="publication-content">
         <h3><a href="${url}">${title}</a></h3>
         <p class="publication-authors">${authors}</p>
-        <p class="publication-meta">${details}${doi ? ` · ${doi}` : ""}</p>
+        <p class="publication-meta">${[details, ...links].filter(Boolean).join(" · ")}</p>
       </div>
     </li>
   `;
+}
+
+const SITE_URL = "https://julianteusch.github.io/";
+
+function relativeToSite(url) {
+  return String(url).startsWith(SITE_URL) ? String(url).slice(SITE_URL.length) : String(url);
+}
+
+function isArxiv(url) {
+  return /^https:\/\/arxiv\.org\//.test(String(url || ""));
 }
 
 function localize(key, fallback, values) {
