@@ -2,7 +2,7 @@
   "source": "OpenAlex and curated records",
   "source_url": "https://openalex.org/authors/orcid:0000-0002-4103-8430",
   "orcid": "0000-0002-4103-8430",
-  "updated_at": "2026-11-23T15:58:25.224Z",
+  "updated_at": "2026-12-08T11:24:38.640Z",
   "publications": [
     {
       "title": "CLIPPER Beyond Shortlisting: Auditable Decision Support for Changing Municipal Micromobility Policies",
@@ -23,7 +23,18 @@
       "pages": "",
       "citations": 0,
       "abstract": "CLIPPER combines bounded candidate pools, exact constraint checks and optional full-set audits for changing municipal micromobility policies. Evaluations in Braunschweig, Munich and Berlin examine runtime, coverage and site-level changes across policy edits. Versioned inputs and explicit site-change reports inform a proposed municipal decision process; implementation still requires municipal assessment. Accepted at SpatialConnect 2026, co-located with ACM SIGSPATIAL.",
-      "type": "Conference Paper"
+      "type": "Conference Paper",
+      "links": [
+        {
+          "label": "arXiv",
+          "href": "https://arxiv.org/abs/2609.39054"
+        },
+        {
+          "label": "Author preprint (PDF)",
+          "key": "inpress.preprint",
+          "href": "https://julianteusch.github.io/assets/papers/clipper-spatialconnect-2026-author-preprint.pdf"
+        }
+      ]
     },
     {
       "title": "SPARC: Single-Pass Scaling for Motion Forecasting with Conformal Bayesian Last Layers",
@@ -70,6 +81,60 @@
       "citations": 0,
       "abstract": "This study investigates the impact of local micromobility regulations on service demand in German cities. Using robust Difference-in-Differences (DiD) analyses we analyze the impact of two different policy regulations 30 days before and after their implementation. Our findings suggest that fleet size caps significantly reduce total trips without affecting average utilization, while parking zone policies have no measurable impact on either metric. These results highlight the trade-offs between supply-side restrictions and operational rules, offering actionable insights for urban mobility governance. The study underscores the importance of balancing regulatory measures to address public concerns without stifling micromobility’s benefits. Future research could explore long-term impacts, user adaptation, and environmental outcomes to further inform policy design.",
       "type": "Publication"
+    },
+    {
+      "title": "CLIPPER: Replayable Shortlisted Optimization for Repeated Spatial Coverage Planning",
+      "year": 2026,
+      "date": null,
+      "slug": "2026-clipper-replayable-shortlisted-optimization-for-repeated-spatial-coverage-planning",
+      "page_url": "https://julianteusch.github.io/publications/2026-clipper-replayable-shortlisted-optimization-for-repeated-spatial-coverage-planning/",
+      "authors": [
+        "Julian Teusch",
+        "Jörg Philipp Müller",
+        "Monika Sester"
+      ],
+      "venue": "ACM SIGSPATIAL 2026 · Research Track",
+      "doi": "10.1145/3841645.3843432",
+      "url": "https://doi.org/10.1145/3841645.3843432",
+      "volume": "",
+      "issue": "",
+      "pages": "",
+      "citations": 0,
+      "abstract": "Operational requirements developed with the City of Braunschweig frame municipal micromobility planning under geofenced exclusions, mandatory retained sites, spacing rules, and area-level caps. CLIPPER forms bounded candidate pools while recomputing exact current gains and checking every active constraint before selection. Across Braunschweig, Munich, and Berlin, it enables rapid, replayable comparison of recorded city-scale planning states while enforcing every encoded model constraint.",
+      "type": "Conference Paper",
+      "links": [
+        {
+          "label": "arXiv",
+          "href": "https://arxiv.org/abs/2608.26819"
+        }
+      ]
+    },
+    {
+      "title": "Freeze, Validate, Report: Auditing Urban Station Plans with Common Evidence",
+      "year": 2026,
+      "date": null,
+      "slug": "2026-freeze-validate-report-auditing-urban-station-plans-with-common-evidence",
+      "page_url": "https://julianteusch.github.io/publications/2026-freeze-validate-report-auditing-urban-station-plans-with-common-evidence/",
+      "authors": [
+        "Julian Teusch",
+        "Oliver Keszöcze"
+      ],
+      "venue": "UrbanAI 2026 · ACM SIGSPATIAL",
+      "doi": null,
+      "url": "https://arxiv.org/abs/2609.39064",
+      "volume": "",
+      "issue": "",
+      "pages": "",
+      "citations": 0,
+      "abstract": "Freeze–Validate–Report compares urban station plans under a shared evaluation contract rather than plan-dependent inputs. Seven generators are assessed in Porto and Chicago using common validation evidence and a declared selection rule. Input-sensitivity checks and reproducible decision logs support auditability within that contract, not guarantees of stable deployment performance. Accepted at UrbanAI 2026, co-located with ACM SIGSPATIAL.",
+      "type": "Conference Paper",
+      "links": [
+        {
+          "label": "Author preprint (PDF)",
+          "key": "inpress.preprint",
+          "href": "https://julianteusch.github.io/assets/papers/urbanai-2026-author-preprint.pdf"
+        }
+      ]
     },
     {
       "title": "Unlocking Capacity: The Role of Online Platforms in Optimizing Capacity Utilization of Access-based Services",
@@ -185,47 +250,6 @@
       "citations": 51,
       "abstract": "Shared mobility has emerged as a sustainable alternative to both private transportation and traditional public transport, promising to reduce the number of private vehicles on roads while offering users greater flexibility. Today, urban areas are home to a myriad of innovative services, including car-sharing, ride-sharing, and micromobility solutions like moped-sharing, bike-sharing, and e-scooter-sharing. Given the intense competition and the inherent operational complexities of shared mobility systems, providers are increasingly seeking specialized decision-support methodologies to boost operational efficiency. While recent research indicates that advanced machine learning methods can tackle the intricate challenges in shared mobility management decisions, a thorough evaluation of existing research is essential to fully grasp its potential and pinpoint areas needing further exploration. This paper presents a systematic literature review that specifically targets the application of Machine Learning for decision-making in Shared Mobility Systems. Our review underscores that Machine Learning offers methodological solutions to specific management challenges crucial for the effective operation of Shared Mobility Systems. We delve into the methods and datasets employed, spotlight research trends, and pinpoint research gaps. Our findings culminate in a comprehensive framework of Machine Learning techniques designed to bolster managerial decision-making in addressing challenges specific to Shared Mobility across various levels.",
       "type": "Publication"
-    },
-    {
-      "title": "CLIPPER: Replayable Shortlisted Optimization for Repeated Spatial Coverage Planning",
-      "year": 2026,
-      "date": null,
-      "slug": "2026-clipper-replayable-shortlisted-optimization-for-repeated-spatial-coverage-planning",
-      "page_url": "https://julianteusch.github.io/publications/2026-clipper-replayable-shortlisted-optimization-for-repeated-spatial-coverage-planning/",
-      "authors": [
-        "Julian Teusch",
-        "Jörg Philipp Müller",
-        "Monika Sester"
-      ],
-      "venue": "ACM SIGSPATIAL 2026",
-      "doi": "10.1145/3841645.3843432",
-      "url": "https://doi.org/10.1145/3841645.3843432",
-      "volume": "",
-      "issue": "",
-      "pages": "",
-      "citations": 0,
-      "abstract": "Operational requirements developed with the City of Braunschweig frame municipal micromobility planning under geofenced exclusions, mandatory retained sites, spacing rules, and area-level caps. CLIPPER forms bounded candidate pools while recomputing exact current gains and checking every active constraint before selection. Across Braunschweig, Munich, and Berlin, it enables rapid, replayable comparison of recorded city-scale planning states while enforcing every encoded model constraint.",
-      "type": "Conference Paper"
-    },
-    {
-      "title": "Freeze, Validate, Report: Auditing Urban Station Plans with Common Evidence",
-      "year": 2026,
-      "date": null,
-      "slug": "2026-freeze-validate-report-auditing-urban-station-plans-with-common-evidence",
-      "page_url": "https://julianteusch.github.io/publications/2026-freeze-validate-report-auditing-urban-station-plans-with-common-evidence/",
-      "authors": [
-        "Julian Teusch",
-        "Oliver Keszöcze"
-      ],
-      "venue": "UrbanAI 2026 · ACM SIGSPATIAL",
-      "doi": null,
-      "url": "https://arxiv.org/abs/2609.39064",
-      "volume": "",
-      "issue": "",
-      "pages": "",
-      "citations": 0,
-      "abstract": "Freeze–Validate–Report compares urban station plans under a shared evaluation contract rather than plan-dependent inputs. Seven generators are assessed in Porto and Chicago using common validation evidence and a declared selection rule. Input-sensitivity checks and reproducible decision logs support auditability within that contract, not guarantees of stable deployment performance. Accepted at UrbanAI 2026, co-located with ACM SIGSPATIAL.",
-      "type": "Conference Paper"
     }
   ],
   "preprints": [
@@ -253,7 +277,7 @@
       "type": "Preprint"
     },
     {
-      "title": "Regulating the Curb with Geofenced Parking: Evidence on the Friction--Reliability Trade-off in Shared E-Scooters",
+      "title": "Regulating the Curb with Geofenced Parking: Evidence on the Friction–Reliability Trade-off in Shared E-Scooters",
       "year": 2026,
       "date": "2026-01-01",
       "slug": "2026-regulating-the-curb-with-geofenced-parking-evidence-on-the-friction-reliability-trade-o",

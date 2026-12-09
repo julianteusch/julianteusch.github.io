@@ -9,11 +9,16 @@ const OPENALEX_PAGE_SIZE = 100;
 const OPENALEX_MAX_ATTEMPTS = 3;
 const OPENALEX_RETRY_DELAY_MS = 1_000;
 const STATIC_PAGE_URLS = [
+  `${SITE_URL}/projects/routenam/`,
+  `${SITE_URL}/projects/routenam/de.html`,
   `${SITE_URL}/projects/freeze-validate-report/`,
   `${SITE_URL}/projects/sparc/`,
   `${SITE_URL}/projects/clipper/`,
   `${SITE_URL}/projects/geofenced-mobility-facilities/`,
+  `${SITE_URL}/privacy/`,
 ];
+const SKIP_FETCH = process.env.PUBLICATIONS_SKIP_FETCH === "1";
+const INDEX_FILE = process.env.PUBLICATIONS_INDEX || "index.html";
 const PROJECT_PAGE_URLS = new Map([
   ["10.48550/arxiv.2609.39064", `${SITE_URL}/projects/freeze-validate-report/`],
   ["10.1016/j.tre.2024.103872", `${SITE_URL}/projects/geofenced-mobility-facilities/`],
@@ -88,9 +93,17 @@ const CURATED_PREPRINTS = [
 
 // Published proceedings replace the preprint records; arXiv remains accessible.
 const proceedings = [
-  { venue: "UrbanAI 2026 · ACM SIGSPATIAL", doi: null },
-  { venue: "SpatialConnect 2026 · ACM SIGSPATIAL", doi: "10.1145/3849741.3856138" },
-  { venue: "ACM SIGSPATIAL 2026", doi: "10.1145/3841645.3843432" },
+  {
+    venue: "UrbanAI 2026 · ACM SIGSPATIAL",
+    doi: null,
+    links: [{ label: "Author preprint (PDF)", key: "inpress.preprint", href: `${SITE_URL}/assets/papers/urbanai-2026-author-preprint.pdf` }],
+  },
+  {
+    venue: "SpatialConnect 2026 · ACM SIGSPATIAL",
+    doi: "10.1145/3849741.3856138",
+    links: [{ label: "Author preprint (PDF)", key: "inpress.preprint", href: `${SITE_URL}/assets/papers/clipper-spatialconnect-2026-author-preprint.pdf` }],
+  },
+  { venue: "ACM SIGSPATIAL 2026 · Research Track", doi: "10.1145/3841645.3843432", links: [] },
 ];
 CURATED_PUBLICATIONS.push(...CURATED_PREPRINTS.splice(0).map((paper, index) => ({
   ...paper,
@@ -99,6 +112,10 @@ CURATED_PUBLICATIONS.push(...CURATED_PREPRINTS.splice(0).map((paper, index) => (
   url: proceedings[index].doi ? `https://doi.org/${proceedings[index].doi}` : paper.url,
   date: index === 1 ? "2026-11-02" : null,
   type: "Conference Paper",
+  links: [
+    ...(proceedings[index].doi ? [{ label: "arXiv", href: paper.url }] : []),
+    ...proceedings[index].links,
+  ],
 })));
 PROJECT_PAGE_URLS.set("10.1145/3841645.3843432", `${SITE_URL}/projects/clipper/`);
 
@@ -122,9 +139,10 @@ OPENALEX_URL.searchParams.set(
   ].join(","),
 );
 
-const payload = await fetchOpenAlex();
+const payload = SKIP_FETCH ? { results: [] } : await fetchOpenAlex();
 const seen = new Set();
 
+const cleanTitle = (title) => String(title || "").replace(/\s*--\s*/g, "–").replace(/\s+/g, " ").trim();
 const titleKey = (title) => title.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 const cleanDoi = (doi) => doi?.replace(/^https?:\/\/doi\.org\//i, "").trim() || null;
 const doiUrl = (doi) => (doi ? `https://doi.org/${doi}` : null);
@@ -200,6 +218,27 @@ function firstAndLastPage(pages) {
   return { first: parts[0] || "", last: parts[1] || "" };
 }
 
+let existingData = null;
+
+try {
+  existingData = JSON.parse(await readFile(OUTPUT, "utf8"));
+} catch {
+  // No existing data file yet.
+}
+
+if (SKIP_FETCH && !existingData) {
+  throw new Error(`PUBLICATIONS_SKIP_FETCH=1 needs an existing ${OUTPUT}`);
+}
+
+// Newest first by year, then by date; works without a date sort after dated works of the same year.
+function compareWorks(a, b) {
+  const byYear = Number(b.year || 0) - Number(a.year || 0);
+  if (byYear) return byYear;
+  const byDate = String(b.date || "").localeCompare(String(a.date || ""));
+  if (byDate) return byDate;
+  return String(a.title).localeCompare(String(b.title));
+}
+
 const works = payload.results || [];
 const publications = mergeWorks(
   works
@@ -212,14 +251,12 @@ const publications = mergeWorks(
       if (seen.has(key)) return false;
       seen.add(key);
       return true;
-    }),
+    })
+    .concat(SKIP_FETCH ? existingData.publications || [] : []),
   CURATED_PUBLICATIONS.map((work) => normalizeCuratedWork(work, "publications")),
 )
-  .sort((a, b) => {
-    const byDate = String(b.date || "").localeCompare(String(a.date || ""));
-    if (byDate) return byDate;
-    return String(a.title).localeCompare(String(b.title));
-  });
+  .map((work) => ({ ...work, title: cleanTitle(work.title) }))
+  .sort(compareWorks);
 
 const preprintSeen = new Set();
 const preprints = mergeWorks(
@@ -235,10 +272,12 @@ const preprints = mergeWorks(
       if (preprintSeen.has(key)) return false;
       preprintSeen.add(key);
       return true;
-    }),
+    })
+    .concat(SKIP_FETCH ? existingData.preprints || [] : []),
   CURATED_PREPRINTS.map((work) => normalizeCuratedWork(work, "preprints")),
 )
-  .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+  .map((work) => ({ ...work, title: cleanTitle(work.title) }))
+  .sort(compareWorks);
 
 function mergeWorks(primary, curated) {
   const merged = [...primary];
@@ -346,14 +385,6 @@ async function fetchOpenAlexPage(url) {
   throw new Error(`OpenAlex request failed after ${OPENALEX_MAX_ATTEMPTS} attempts: ${lastError.message}`);
 }
 
-let existingData = null;
-
-try {
-  existingData = JSON.parse(await readFile(OUTPUT, "utf8"));
-} catch {
-  // No existing data file yet.
-}
-
 assertNoUnexpectedRemovals(existingData, publications, preprints);
 
 let updatedAt = new Date().toISOString();
@@ -381,6 +412,7 @@ await writePublicationPages(publications, "publications");
 await writePublicationPages(preprints, "preprints");
 await writeSitemap([...publications, ...preprints]);
 await writeRobots();
+await writeIndexLists(publications, preprints);
 
 console.log(`Wrote ${publications.length} published works and ${preprints.length} preprints to ${OUTPUT}`);
 
@@ -429,6 +461,7 @@ function normalizeCuratedWork(work, section) {
     citations: work.citations ?? 0,
     abstract: work.abstract || "",
     type: section === "preprints" ? "Preprint" : (work.type || "Publication"),
+    ...(work.links?.length ? { links: work.links } : {}),
   };
 }
 
@@ -458,6 +491,54 @@ async function writeRobots() {
   await writeFile("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`, "utf8");
 }
 
+// Pre-render the lists into index.html so they are visible without JavaScript and to crawlers.
+// assets/publications.js re-renders the same markup in the selected language.
+async function writeIndexLists(currentPublications, currentPreprints) {
+  let html;
+  try {
+    html = await readFile(INDEX_FILE, "utf8");
+  } catch {
+    return;
+  }
+  const replaceBlock = (source, name, items) => {
+    const pattern = new RegExp(`(<!-- ${name}:start -->)[\\s\\S]*?(\\s*<!-- ${name}:end -->)`);
+    if (!pattern.test(source)) throw new Error(`${INDEX_FILE} is missing the ${name} markers`);
+    return source.replace(pattern, (_, start, end) => `${start}\n${items.map(renderListItem).join("\n")}${end}`);
+  };
+  html = replaceBlock(html, "publications", currentPublications);
+  html = replaceBlock(html, "preprints", currentPreprints);
+  await writeFile(INDEX_FILE, html, "utf8");
+}
+
+function renderListItem(publication) {
+  const details = [
+    publication.venue && escapeHtml(publication.venue),
+    publication.volume && `Vol. ${escapeHtml(publication.volume)}`,
+    publication.pages && `pp. ${escapeHtml(publication.pages)}`,
+  ].filter(Boolean).join(", ");
+  const links = [
+    publication.doi && `<a href="https://doi.org/${escapeHtml(publication.doi)}">DOI</a>`,
+    !publication.doi && /^https:\/\/arxiv\.org\//.test(String(publication.url || "")) && `<a href="${escapeHtml(publication.url)}">arXiv</a>`,
+    ...(publication.links || []).map((link) => `<a href="${escapeHtml(relativeToSite(link.href))}">${escapeHtml(link.label)}</a>`),
+  ].filter(Boolean);
+  const url = relativeToSite(publication.page_url || publication.url || "#");
+  const authors = publication.authors
+    .map((author) => author === "Julian Teusch" ? `<strong>${escapeHtml(author)}</strong>` : escapeHtml(author))
+    .join(", ");
+  return `          <li class="publication-item">
+            <span class="publication-year">${escapeHtml(publication.year)}</span>
+            <div class="publication-content">
+              <h3><a href="${escapeHtml(url)}">${escapeHtml(publication.title)}</a></h3>
+              <p class="publication-authors">${authors}</p>
+              <p class="publication-meta">${[details, ...links].filter(Boolean).join(" · ")}</p>
+            </div>
+          </li>`;
+}
+
+function relativeToSite(url) {
+  return String(url).startsWith(`${SITE_URL}/`) ? String(url).slice(SITE_URL.length + 1) : String(url);
+}
+
 function renderPublicationPage(publication) {
   const pageTitle = `${publication.title} | Julian Teusch`;
   const { first, last } = firstAndLastPage(publication.pages);
@@ -485,10 +566,11 @@ function renderPublicationPage(publication) {
     ["citation_online_date", publication.date],
     ["citation_abstract_html_url", publication.page_url],
   ].filter(([, value]) => value);
-  const externalRecordLabel = publication.venue === "arXiv"
+  const externalRecordLabel = publication.venue === "arXiv" || /^https:\/\/arxiv\.org\//.test(String(publication.url || ""))
     ? "arXiv"
     : publication.doi ? "DOI" : "External record";
   const paperLinks = [
+    ...(publication.links || []).map((link) => `<a href="${escapeHtml(link.href)}"${link.key ? ` data-i18n="${escapeHtml(link.key)}"` : ""}>${escapeHtml(link.label)}</a>`),
     publication.url && `<a href="${escapeHtml(publication.url)}"${externalRecordLabel === "External record" ? ' data-i18n="paper.externalRecord"' : ""}>${externalRecordLabel}</a>`,
     projectPageUrl && `<a href="${escapeHtml(projectPageUrl)}" data-i18n="paper.projectPage">Project page</a>`,
     `<a href="../../#${section.anchor}" data-i18n="${section.translationKey}">${section.label}</a>`,
@@ -503,6 +585,13 @@ function renderPublicationPage(publication) {
   <meta name="description" content="${escapeHtml(publication.abstract || publication.title)}">
 ${citationMeta.map(([name, value]) => `  <meta name="${name}" content="${escapeHtml(value)}">`).join("\n")}
   <link rel="canonical" href="${escapeHtml(publication.page_url)}">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="${escapeHtml(publication.title)}">
+  <meta property="og:description" content="${escapeHtml(shorten(publication.abstract || publication.title, 200))}">
+  <meta property="og:url" content="${escapeHtml(publication.page_url)}">
+  <meta property="og:image" content="${SITE_URL}/assets/og-image.jpg">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../styles.css">
 </head>
 <body>
@@ -549,6 +638,12 @@ function escapeHtml(value) {
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&#039;");
+}
+
+function shorten(text, length) {
+  const value = String(text).replace(/\s+/g, " ").trim();
+  if (value.length <= length) return value;
+  return `${value.slice(0, value.lastIndexOf(" ", length - 1))}…`;
 }
 
 function escapeXml(value) {

@@ -4,8 +4,39 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Julian Teusch is a researcher at the Institute of Informatics, Clausthal University of Technology." data-i18n-content="document.description">
-  <title>Julian Teusch</title>
-  <link rel="stylesheet" href="styles.css">
+  <title>Julian Teusch · Machine Learning and Optimization for Urban Mobility</title>
+  <link rel="canonical" href="https://julianteusch.github.io/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Julian Teusch">
+  <meta property="og:description" content="Researcher at Clausthal University of Technology working on machine learning, optimization and auditable decision support for urban mobility.">
+  <meta property="og:url" content="https://julianteusch.github.io/">
+  <meta property="og:image" content="https://julianteusch.github.io/assets/og-image.jpg">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="styles.css?v=20261208">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Julian Teusch",
+    "url": "https://julianteusch.github.io/",
+    "image": "https://julianteusch.github.io/assets/og-image.jpg",
+    "jobTitle": "Research Associate",
+    "affiliation": {
+      "@type": "CollegeOrUniversity",
+      "name": "Clausthal University of Technology",
+      "department": "Institute of Informatics"
+    },
+    "email": "mailto:julian.teusch@tu-clausthal.de",
+    "knowsAbout": ["Machine learning", "Optimization", "Causal policy evaluation", "Geospatial analytics", "Reinforcement learning", "Shared micromobility"],
+    "sameAs": [
+      "https://orcid.org/0000-0002-4103-8430",
+      "https://scholar.google.de/citations?user=cZAKsLQAAAAJ",
+      "https://dblp.org/pid/427/0234",
+      "https://www.linkedin.com/in/julian-teusch/"
+    ]
+  }
+  </script>
 </head>
 <body>
   <main class="site-shell">
@@ -38,17 +69,21 @@
       <div class="section-kicker" data-i18n="about.kicker">About</div>
       <div class="section-body">
         <h2 id="about" data-i18n="about.heading">About Me</h2>
-        <p data-i18n="about.first">I am a researcher at the Institute of Informatics at Clausthal University of Technology. My work focuses on machine learning, optimization, causal policy evaluation, geospatial analytics, reinforcement learning, and auditability for operational decision support.</p>
+        <p data-i18n="about.first">My research focuses on machine learning, optimization, causal policy evaluation, geospatial analytics, reinforcement learning, and auditability for operational decision support.</p>
         <p data-i18n="about.second">Shared micromobility, particularly e-scooter systems, provides the empirical setting for much of this work. I study how urban mobility platforms can be predicted, planned, governed, and evaluated when decisions have to respect both operational goals and regulatory constraints.</p>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="bio">
-      <div class="section-kicker" data-i18n="bio.kicker">Short Bio</div>
+
+    <section class="section" aria-labelledby="news">
+      <div class="section-kicker" data-i18n="news.kicker">News</div>
       <div class="section-body">
-        <h2 id="bio" data-i18n="bio.heading">Short Bio</h2>
-        <p data-i18n="bio.first">Since 2021, I have been a research associate at the Institute of Informatics, Clausthal University of Technology. I am pursuing a PhD in computer science under the supervision of Prof. Dr. Jörg P. Müller, with a dissertation on governance-aware decision support for regulated urban mobility systems.</p>
-        <p data-i18n="bio.second">Before that, I studied business information systems at Clausthal University of Technology and transport, logistics, and mobility at Ostfalia University of Applied Sciences. My project work includes data-driven shared and micromobility research, AI education, and digital application systems.</p>
+        <h2 id="news" data-i18n="news.heading">News</h2>
+        <ul class="news-list">
+          <li><span class="news-date" data-i18n="news.routenam.date">Nov 2026</span><span data-i18n-html="news.routenam"><a href="projects/routenam/">RouteNAM</a> was accepted at KDD 2027.</span></li>
+          <li><span class="news-date" data-i18n="news.sigspatial.date">Nov 2026</span><span data-i18n-html="news.sigspatial">Three papers published at ACM SIGSPATIAL 2026: <a href="projects/clipper/">CLIPPER</a> (Research Track), CLIPPER Beyond Shortlisting (SpatialConnect) and <a href="projects/freeze-validate-report/">Freeze, Validate, Report</a> (UrbanAI).</span></li>
+          <li><span class="news-date" data-i18n="news.sparc.date">Sep 2026</span><span data-i18n-html="news.sparc"><a href="projects/sparc/">SPARC</a> was published at ECCV 2026.</span></li>
+        </ul>
       </div>
     </section>
 
@@ -56,71 +91,137 @@
       <div class="section-kicker" data-i18n="projects.kicker">Projects</div>
       <div class="section-body">
         <h2 id="projects" data-i18n="projects.heading">Projects</h2>
-        <article class="project-entry"><h3><a href="projects/routenam/">RouteNAM</a></h3><p>KDD 2027 · Source-Attributed Additive Probabilistic Forecasting on Dynamic Graphs</p><a href="projects/routenam/" data-i18n="projects.clipper.open">Explore project</a></article>
         <article class="project-entry">
-          <h3><a href="projects/freeze-validate-report/">Freeze, Validate, Report</a></h3>
-          <p data-i18n="projects.fvr.summary">Common evidence and explicit selection rules for auditable urban station planning. Accepted at UrbanAI 2026.</p>
-          <a class="project-entry-link" href="projects/freeze-validate-report/" data-i18n="projects.clipper.open">Explore project</a>
+          <a class="project-thumb" href="projects/routenam/" tabindex="-1" aria-hidden="true"><img src="assets/thumbs/routenam.webp" alt="" width="480" height="320" loading="lazy" decoding="async"></a>
+          <div class="project-text">
+            <h3><a href="projects/routenam/">RouteNAM</a></h3>
+            <p data-i18n="projects.routenam.summary">Source-attributed additive probabilistic forecasting on dynamic graphs. Accepted at KDD 2027.</p>
+            <a class="project-entry-link" href="projects/routenam/" data-i18n="projects.routenam.open">Explore project</a>
+          </div>
         </article>
         <article class="project-entry">
-          <h3><a href="projects/sparc/">SPARC</a></h3>
-          <p data-i18n="projects.sparc.summary">Single-pass, structured and calibrated uncertainty for human motion forecasting. Published in ECCV 2026.</p>
-          <a class="project-entry-link" href="projects/sparc/" data-i18n="projects.sparc.open">Explore project</a>
+          <a class="project-thumb" href="projects/freeze-validate-report/" tabindex="-1" aria-hidden="true"><img src="assets/thumbs/freeze-validate-report.webp" alt="" width="480" height="320" loading="lazy" decoding="async"></a>
+          <div class="project-text">
+            <h3><a href="projects/freeze-validate-report/">Freeze, Validate, Report</a></h3>
+            <p data-i18n="projects.fvr.summary">Common evidence and explicit selection rules for auditable urban station planning. Published at UrbanAI 2026 (ACM SIGSPATIAL).</p>
+            <a class="project-entry-link" href="projects/freeze-validate-report/" data-i18n="projects.fvr.open">Explore project</a>
+          </div>
         </article>
         <article class="project-entry">
-          <h3><a href="projects/clipper/">CLIPPER</a></h3>
-          <p data-i18n="projects.clipper.summary">Replayable, constraint-exact spatial coverage planning under repeated policy edits. Accepted at ACM SIGSPATIAL 2026.</p>
-          <a class="project-entry-link" href="projects/clipper/" data-i18n="projects.clipper.open">Explore project</a>
+          <a class="project-thumb" href="projects/sparc/" tabindex="-1" aria-hidden="true"><img src="assets/thumbs/sparc.webp" alt="" width="480" height="320" loading="lazy" decoding="async"></a>
+          <div class="project-text">
+            <h3><a href="projects/sparc/">SPARC</a></h3>
+            <p data-i18n="projects.sparc.summary">Single-pass, structured and calibrated uncertainty for human motion forecasting. Published in ECCV 2026.</p>
+            <a class="project-entry-link" href="projects/sparc/" data-i18n="projects.sparc.open">Explore project</a>
+          </div>
         </article>
         <article class="project-entry">
-          <h3><a href="projects/geofenced-mobility-facilities/">Geo-Fenced Mobility Facilities</a></h3>
-          <p data-i18n="projects.tre.summary">Strategic placement of parking, charging and battery-swapping facilities with deep reinforcement learning.</p>
-          <a class="project-entry-link" href="projects/geofenced-mobility-facilities/" data-i18n="projects.tre.open">Explore project</a>
+          <a class="project-thumb" href="projects/clipper/" tabindex="-1" aria-hidden="true"><img src="assets/thumbs/clipper.webp" alt="" width="480" height="320" loading="lazy" decoding="async"></a>
+          <div class="project-text">
+            <h3><a href="projects/clipper/">CLIPPER</a></h3>
+            <p data-i18n="projects.clipper.summary">Replayable, constraint-exact spatial coverage planning under repeated policy edits. Published at ACM SIGSPATIAL 2026.</p>
+            <a class="project-entry-link" href="projects/clipper/" data-i18n="projects.clipper.open">Explore project</a>
+          </div>
+        </article>
+        <article class="project-entry">
+          <a class="project-thumb" href="projects/geofenced-mobility-facilities/" tabindex="-1" aria-hidden="true"><img src="assets/thumbs/geofenced-mobility-facilities.webp" alt="" width="480" height="320" loading="lazy" decoding="async"></a>
+          <div class="project-text">
+            <h3><a href="projects/geofenced-mobility-facilities/">Geo-Fenced Mobility Facilities</a></h3>
+            <p data-i18n="projects.tre.summary">Strategic placement of parking, charging and battery-swapping facilities with deep reinforcement learning.</p>
+            <a class="project-entry-link" href="projects/geofenced-mobility-facilities/" data-i18n="projects.tre.open">Explore project</a>
+          </div>
         </article>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="in-press">
-      <div class="section-kicker" data-i18n="inpress.kicker">Published</div>
-      <div class="section-body">
-        <h2 id="in-press" data-i18n="inpress.heading">Published</h2>
-        <ol class="publication-list">
-          <li class="publication-item">
-            <span class="publication-year">2026</span>
-            <div>
-              <h3><a href="projects/clipper/">CLIPPER: Replayable Shortlisted Optimization for Repeated Spatial Coverage Planning</a></h3>
-              <p class="publication-authors"><strong>Julian Teusch</strong>, Jörg P. Müller, Monika Sester</p>
-              <p class="publication-meta" data-i18n="inpress.clipper.meta">ACM SIGSPATIAL 2026 · Research Track · Published</p>
-            </div>
-          </li>
-          <li class="publication-item">
-            <span class="publication-year">2026</span>
-            <div>
-              <h3><a href="https://doi.org/10.1145/3849741.3856138">CLIPPER Beyond Shortlisting: Auditable Decision Support for Changing Municipal Micromobility Policies</a></h3>
-              <p class="publication-authors"><strong>Julian Teusch</strong>, Jörg Philipp Müller, Monika Sester</p>
-              <p class="publication-meta" data-i18n="inpress.spatialconnect.meta">ACM SIGSPATIAL 2026 · SpatialConnect ’26 · Published</p>
-              <p class="publication-meta"><a href="https://arxiv.org/abs/2609.39054">arXiv</a> · <a href="assets/papers/clipper-spatialconnect-2026-author-preprint.pdf" data-i18n="inpress.preprint">Author preprint (PDF)</a></p>
-            </div>
-          </li>
-          <li class="publication-item">
-            <span class="publication-year">2026</span>
-            <div>
-              <h3><a href="projects/freeze-validate-report/">Freeze, Validate, Report: Auditing Urban Station Plans with Common Evidence</a></h3>
-              <p class="publication-authors"><strong>Julian Teusch</strong>, Oliver Keszöcze</p>
-              <p class="publication-meta" data-i18n="inpress.urbanai.meta">ACM SIGSPATIAL 2026 · UrbanAI ’26 · Published</p>
-              <p class="publication-meta"><a href="https://arxiv.org/abs/2609.39064">arXiv</a> · <a href="assets/papers/urbanai-2026-author-preprint.pdf" data-i18n="inpress.preprint">Author preprint (PDF)</a></p>
-            </div>
-          </li>
-        </ol>
-      </div>
-    </section>
 
     <section class="section" aria-labelledby="publications">
       <div class="section-kicker" data-i18n="publications.kicker">Publications</div>
       <div class="section-body">
         <h2 id="publications" data-i18n="publications.heading">Publications</h2>
         <ol class="publication-list" data-publications-list>
-          <li data-i18n="publications.loading">Loading publications...</li>
+          <!-- publications:start -->
+          <li class="publication-item">
+            <span class="publication-year">2026</span>
+            <div class="publication-content">
+              <h3><a href="publications/2026-clipper-beyond-shortlisting-auditable-decision-support-for-changing-municipal-micromobi/">CLIPPER Beyond Shortlisting: Auditable Decision Support for Changing Municipal Micromobility Policies</a></h3>
+              <p class="publication-authors"><strong>Julian Teusch</strong>, Jörg Philipp Müller, Monika Sester</p>
+              <p class="publication-meta">SpatialConnect 2026 · ACM SIGSPATIAL · <a href="https://doi.org/10.1145/3849741.3856138">DOI</a> · <a href="https://arxiv.org/abs/2609.39054">arXiv</a> · <a href="assets/papers/clipper-spatialconnect-2026-author-preprint.pdf">Author preprint (PDF)</a></p>
+            </div>
+          </li>
+          <li class="publication-item">
+            <span class="publication-year">2026</span>
+            <div class="publication-content">
+              <h3><a href="publications/2026-sparc-single-pass-scaling-for-motion-forecasting-with-conformal-bayesian-last-layers/">SPARC: Single-Pass Scaling for Motion Forecasting with Conformal Bayesian Last Layers</a></h3>
+              <p class="publication-authors">Sakif Hossain, <strong>Julian Teusch</strong>, Jörg P. Müller</p>
+              <p class="publication-meta">European Conference on Computer Vision (ECCV 2026), Vol. 17011, pp. 94-112 · <a href="https://doi.org/10.1007/978-3-032-37350-2_6">DOI</a></p>
+            </div>
+          </li>
+          <li class="publication-item">
+            <span class="publication-year">2026</span>
+            <div class="publication-content">
+              <h3><a href="publications/2026-throttle-or-thwart-the-effect-of-local-policy-regulations-on-micromobility-demand-a-dif/">Throttle or Thwart? The effect of local policy regulations on micromobility demand – A Difference-in-Differences approach</a></h3>
+              <p class="publication-authors">Zeeshan Asghar, Jan  Niklas Gremmel, <strong>Julian Teusch</strong>, Christian Koetsier, David M. Woisetschläger, Monika Sester, Jörg P. Müller</p>
+              <p class="publication-meta">Transportation Research Procedia, Vol. 95, pp. 329-336 · <a href="https://doi.org/10.1016/j.trpro.2026.02.042">DOI</a></p>
+            </div>
+          </li>
+          <li class="publication-item">
+            <span class="publication-year">2026</span>
+            <div class="publication-content">
+              <h3><a href="publications/2026-clipper-replayable-shortlisted-optimization-for-repeated-spatial-coverage-planning/">CLIPPER: Replayable Shortlisted Optimization for Repeated Spatial Coverage Planning</a></h3>
+              <p class="publication-authors"><strong>Julian Teusch</strong>, Jörg Philipp Müller, Monika Sester</p>
+              <p class="publication-meta">ACM SIGSPATIAL 2026 · Research Track · <a href="https://doi.org/10.1145/3841645.3843432">DOI</a> · <a href="https://arxiv.org/abs/2608.26819">arXiv</a></p>
+            </div>
+          </li>
+          <li class="publication-item">
+            <span class="publication-year">2026</span>
+            <div class="publication-content">
+              <h3><a href="publications/2026-freeze-validate-report-auditing-urban-station-plans-with-common-evidence/">Freeze, Validate, Report: Auditing Urban Station Plans with Common Evidence</a></h3>
+              <p class="publication-authors"><strong>Julian Teusch</strong>, Oliver Keszöcze</p>
+              <p class="publication-meta">UrbanAI 2026 · ACM SIGSPATIAL · <a href="https://arxiv.org/abs/2609.39064">arXiv</a> · <a href="assets/papers/urbanai-2026-author-preprint.pdf">Author preprint (PDF)</a></p>
+            </div>
+          </li>
+          <li class="publication-item">
+            <span class="publication-year">2025</span>
+            <div class="publication-content">
+              <h3><a href="publications/2025-unlocking-capacity-the-role-of-online-platforms-in-optimizing-capacity-utilization-of-a/">Unlocking Capacity: The Role of Online Platforms in Optimizing Capacity Utilization of Access-based Services</a></h3>
+              <p class="publication-authors">Jan N. Gremmel, <strong>Julian Teusch</strong>, Christian Koetsier, David M. Woisetschläger, Jörg P. Müller, Monika Sester</p>
+              <p class="publication-meta">2025 American Marketing Association Winter Academic Conference</p>
+            </div>
+          </li>
+          <li class="publication-item">
+            <span class="publication-year">2025</span>
+            <div class="publication-content">
+              <h3><a href="publications/2025-spatial-temporal-patterns-of-e-scooter-demand-prediction-across-cities/">Spatial-Temporal Patterns of E-Scooter Demand Prediction Across Cities</a></h3>
+              <p class="publication-authors">Sören Schleibaum, <strong>Julian Teusch</strong>, Yannick Oskar Scherr, Jörg P. Müller</p>
+              <p class="publication-meta">Transportation Research Procedia, Vol. 86, pp. 48-55 · <a href="https://doi.org/10.1016/j.trpro.2025.04.007">DOI</a></p>
+            </div>
+          </li>
+          <li class="publication-item">
+            <span class="publication-year">2024</span>
+            <div class="publication-content">
+              <h3><a href="publications/2024-strategic-planning-of-geo-fenced-micro-mobility-facilities-using-reinforcement-learning/">Strategic planning of geo-fenced micro-mobility facilities using reinforcement learning</a></h3>
+              <p class="publication-authors"><strong>Julian Teusch</strong>, Bruno Albert Neumann-Saavedra, Yannick Oskar Scherr, Jörg P. Müller</p>
+              <p class="publication-meta">Transportation Research Part E: Logistics and Transportation Review, Vol. 194, pp. 103872 · <a href="https://doi.org/10.1016/j.tre.2024.103872">DOI</a></p>
+            </div>
+          </li>
+          <li class="publication-item">
+            <span class="publication-year">2024</span>
+            <div class="publication-content">
+              <h3><a href="publications/2024-a-systematic-analysis-of-design-choices-in-short-term-taxi-demand-prediction-models/">A systematic analysis of design choices in short-term taxi demand prediction models</a></h3>
+              <p class="publication-authors">Sören Schleibaum, <strong>Julian Teusch</strong>, Rüdiger Ehlers, Jörg P. Müller</p>
+              <p class="publication-meta">Transportation Research Procedia, Vol. 78, pp. 554-561 · <a href="https://doi.org/10.1016/j.trpro.2024.02.069">DOI</a></p>
+            </div>
+          </li>
+          <li class="publication-item">
+            <span class="publication-year">2023</span>
+            <div class="publication-content">
+              <h3><a href="publications/2023-a-systematic-literature-review-on-machine-learning-in-shared-mobility/">A Systematic Literature Review on Machine Learning in Shared Mobility</a></h3>
+              <p class="publication-authors"><strong>Julian Teusch</strong>, Jan  Niklas Gremmel, Christian Koetsier, Fatema Tuj Johora, Monika Sester, David M. Woisetschläger, Jörg P. Müller</p>
+              <p class="publication-meta">IEEE Open Journal of Intelligent Transportation Systems, Vol. 4, pp. 870-899 · <a href="https://doi.org/10.1109/ojits.2023.3334393">DOI</a></p>
+            </div>
+          </li>
+          <!-- publications:end -->
         </ol>
         <p class="publication-note" data-publications-meta data-i18n="publications.note">Publication data is loaded automatically from OpenAlex.</p>
       </div>
@@ -131,8 +232,34 @@
       <div class="section-body">
         <h2 id="preprints" data-i18n="preprints.heading">Preprints</h2>
         <ol class="publication-list" data-preprints-list>
-          <li data-i18n="preprints.loading">Loading preprints...</li>
+          <!-- preprints:start -->
+          <li class="publication-item">
+            <span class="publication-year">2026</span>
+            <div class="publication-content">
+              <h3><a href="preprints/2026-evinam-intelligibility-and-uncertainty-via-evidential-neural-additive-models/">EviNAM: Intelligibility and Uncertainty via Evidential Neural Additive Models</a></h3>
+              <p class="publication-authors">Sören Schleibaum, Anton Frederik Thielmann, <strong>Julian Teusch</strong>, Benjamin Säfken, Jörg P. Müller</p>
+              <p class="publication-meta">arXiv · <a href="https://doi.org/10.48550/arxiv.2601.08556">DOI</a></p>
+            </div>
+          </li>
+          <li class="publication-item">
+            <span class="publication-year">2026</span>
+            <div class="publication-content">
+              <h3><a href="preprints/2026-regulating-the-curb-with-geofenced-parking-evidence-on-the-friction-reliability-trade-o/">Regulating the Curb with Geofenced Parking: Evidence on the Friction–Reliability Trade-off in Shared E-Scooters</a></h3>
+              <p class="publication-authors"><strong>Julian Teusch</strong>, Jan  Niklas Gremmel, Sören Schleibaum, Jörg P. Müller, David M. Woisetschläger</p>
+              <p class="publication-meta">SSRN Electronic Journal · <a href="https://doi.org/10.2139/ssrn.6435376">DOI</a></p>
+            </div>
+          </li>
+          <!-- preprints:end -->
         </ol>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="bio">
+      <div class="section-kicker" data-i18n="bio.kicker">Short Bio</div>
+      <div class="section-body">
+        <h2 id="bio" data-i18n="bio.heading">Short Bio</h2>
+        <p data-i18n="bio.first">Since 2021, I have been a research associate at the Institute of Informatics, Clausthal University of Technology. I am pursuing a PhD in computer science under the supervision of Prof. Dr. Jörg P. Müller, with a dissertation on governance-aware decision support for regulated urban mobility systems.</p>
+        <p data-i18n="bio.second">Before that, I studied business information systems at Clausthal University of Technology and transport, logistics, and mobility at Ostfalia University of Applied Sciences. My project work includes data-driven shared and micromobility research, AI education, and digital application systems.</p>
       </div>
     </section>
 
@@ -148,11 +275,12 @@
         <span aria-hidden="true"> · </span>
         <a href="https://www.linkedin.com/in/julian-teusch/">LinkedIn</a>
       </p>
+      <p class="contact-legal"><a href="privacy/" data-i18n="footer.privacy">Privacy</a></p>
     </section>
     </div>
   </main>
-  <script src="assets/language.js?v=published-20261112"></script>
-  <script src="assets/publications.js"></script>
+  <script src="assets/language.js?v=20261208"></script>
+  <script src="assets/publications.js?v=20261208"></script>
   <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"f2b294e5d1904898a65f5b61f3ee6893"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
