@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="CLIPPER enables replayable, constraint-exact spatial coverage planning under repeated policy edits." data-i18n-content="clipper.documentDescription">
+  <meta name="description" content="CLIPPER recomputes city-scale coverage plans after each policy edit, checks every active hard constraint and records each scenario for replay." data-i18n-content="clipper.documentDescription">
   <meta property="og:title" content="CLIPPER · Replayable Spatial Coverage Planning">
   <meta property="og:description" content="Fast, replayable and constraint-exact planning under repeated spatial policy edits.">
   <meta property="og:image" content="https://julianteusch.github.io/assets/projects/clipper/hero-planner.png">
@@ -12,6 +12,7 @@
   <link rel="canonical" href="https://julianteusch.github.io/projects/clipper/">
   <link rel="stylesheet" href="../../styles.css">
   <link rel="stylesheet" href="../../assets/research-project.css">
+  <link rel="stylesheet" href="../../assets/project-charts.css">
 </head>
 <body class="research-project-page clipper-page">
   <header class="research-header">
@@ -20,6 +21,7 @@
       <nav class="research-nav" aria-label="Project navigation" data-i18n-aria-label="project.nav.label">
         <a href="#overview" data-i18n="project.nav.overview">Overview</a>
         <a href="#workflow" data-i18n="project.nav.workflow">Workflow</a>
+        <a href="#results" data-i18n="project.nav.results">Results</a>
         <a href="#replay" data-i18n="project.nav.replay">Replay</a>
         <a href="#resources" data-i18n="project.nav.resources">Resources</a>
       </nav>
@@ -37,17 +39,17 @@
       </div>
       <div class="research-hero-shade"></div>
       <div class="research-hero-content">
-        <p class="research-status" data-i18n="clipper.status">ACM SIGSPATIAL 2026 · Research Track · Published</p>
+        <p class="research-status" data-i18n="clipper.status">ACM SIGSPATIAL 2026 · Research Track · In press</p>
         <h1 id="clipper-title">
           <span class="research-project-name">CLIPPER</span>
           <span class="research-paper-title">Replayable Shortlisted Optimization for Repeated Spatial Coverage Planning</span>
         </h1>
         <p class="research-authors"><strong>Julian Teusch</strong> · Jörg P. Müller · Monika Sester</p>
-        <p class="research-summary" data-i18n="clipper.hero.summary">CLIPPER recomputes city-scale coverage plans after exclusions, locks, spacing rules or allocation caps change, while enforcing active hard constraints and recording every scenario for deterministic replay.</p>
+        <p class="research-summary" data-i18n="clipper.hero.summary">Cities keep changing the rules for micromobility parking. CLIPPER recomputes a city-scale coverage plan after each change to exclusions, locked sites, spacing or allocation caps. Every active hard constraint is checked before a site enters the plan, and each scenario is recorded so the plan can be replayed.</p>
         <div class="research-actions">
           <a class="primary-action" href="https://arxiv.org/abs/2608.26819" data-i18n="clipper.action.paper">Paper on arXiv</a>
           <a href="#replay" data-i18n="clipper.action.replay">Explore replay</a>
-          <a href="https://doi.org/10.1145/3841645.3843432">ACM Digital Library</a>
+          <!-- Restore once the DOI is registered: <a href="https://doi.org/10.1145/3841645.3843432">ACM Digital Library</a> -->
         </div>
       </div>
     </section>
@@ -57,60 +59,185 @@
         <div class="research-intro">
           <div>
             <p class="research-eyebrow" data-i18n="clipper.overview.eyebrow">The planning problem</p>
-            <h2 data-i18n="clipper.overview.heading">A useful plan must survive the next policy edit.</h2>
+            <h2 data-i18n="clipper.overview.heading">Parking-zone plans get edited again and again</h2>
           </div>
-          <p class="research-lede" data-i18n="clipper.overview.body">Municipal parking-zone planning is not a one-shot optimization task. Stakeholders repeatedly add exclusions, retain existing sites, tighten spacing or revise allocation rules. CLIPPER separates recorded scenarios, bounded candidate generation, exact feasibility checks and missed-gain auditing so alternatives can be compared quickly and reproduced later.</p>
+          <p class="research-lede" data-i18n="clipper.overview.body">Braunschweig's quality agreement with e-scooter providers lets the city revise riding and parking restrictions at any time, for example with temporary no-return areas during major events. Each revision needs a new plan that satisfies all rules. Full-set greedy takes tens of seconds per alternative at city scale. That is slow when planners and stakeholders want to compare many variants in one meeting. CLIPPER brings this down to about two seconds per plan in the three test cities and still checks every hard constraint exactly.</p>
         </div>
         <div class="metric-strip" aria-label="Selected results" data-i18n-aria-label="clipper.metrics.label">
-          <div class="project-metric"><strong>13.6–28.9×</strong><span data-i18n="clipper.metric.speed">mean rollout-time speedup for CLIPPER-F</span></div>
-          <div class="project-metric"><strong>≤ 0.245 pp</strong><span data-i18n="clipper.metric.gap">mean coverage gap to same-policy full-set greedy</span></div>
-          <div class="project-metric"><strong>3</strong><span data-i18n="clipper.metric.cities">city-scale benchmarks: Braunschweig, Munich and Berlin</span></div>
+          <div class="project-metric"><strong>13.6–28.9×</strong><span data-i18n="clipper.metric.speed">mean speedup of CLIPPER-F over full-set greedy</span></div>
+          <div class="project-metric"><strong>≤ 0.245 pp</strong><span data-i18n="clipper.metric.gap">largest mean coverage gap to full-set greedy under the same policy</span></div>
+          <div class="project-metric"><strong>3</strong><span data-i18n="clipper.metric.cities">cities with operator trip data: Braunschweig, Munich and Berlin</span></div>
         </div>
       </div>
     </section>
 
     <section class="research-section research-soft" id="workflow">
       <div class="research-section-inner">
-        <p class="research-eyebrow" data-i18n="clipper.workflow.eyebrow">Execution contract</p>
-        <h2 data-i18n="clipper.workflow.heading">Fast feedback without hiding the active constraints.</h2>
-        <div class="workflow-grid">
-          <article class="workflow-step">
-            <span class="workflow-number">01</span>
-            <h3 data-i18n="clipper.workflow.record.title">Record</h3>
-            <p data-i18n="clipper.workflow.record.body">Store the demand, candidates, policy settings and edit sequence as an explicit scenario.</p>
-          </article>
-          <article class="workflow-step">
-            <span class="workflow-number">02</span>
-            <h3 data-i18n="clipper.workflow.shortlist.title">Shortlist</h3>
-            <p data-i18n="clipper.workflow.shortlist.body">Construct bounded candidate pools from stable singleton-coverage rankings.</p>
-          </article>
-          <article class="workflow-step">
-            <span class="workflow-number">03</span>
-            <h3 data-i18n="clipper.workflow.check.title">Check</h3>
-            <p data-i18n="clipper.workflow.check.body">Evaluate current exact marginals and all active hard constraints before every insertion.</p>
-          </article>
-          <article class="workflow-step">
-            <span class="workflow-number">04</span>
-            <h3 data-i18n="clipper.workflow.audit.title">Audit</h3>
-            <p data-i18n="clipper.workflow.audit.body">Use conservative online screening and reserve exact full-set scans for offline or high-stakes checks.</p>
-          </article>
-          <article class="workflow-step">
-            <span class="workflow-number">05</span>
-            <h3 data-i18n="clipper.workflow.replay.title">Replay</h3>
-            <p data-i18n="clipper.workflow.replay.body">Re-run recorded inputs with deterministic ranking and tie rules to reproduce the plan fingerprint.</p>
-          </article>
+        <div class="research-intro">
+          <div>
+            <p class="research-eyebrow" data-i18n="clipper.workflow.eyebrow">Method</p>
+            <h2 data-i18n="clipper.workflow.heading">How CLIPPER picks the next site</h2>
+          </div>
+          <p class="research-lede" data-i18n="clipper.workflow.body">CLIPPER is a greedy optimizer. It adds one site per round until the budget is used up. The speedup comes from evaluating fewer candidates per round. The check that decides whether a site is allowed stays exact.</p>
+        </div>
+        <ol class="clipper-round" aria-label="One selection round, with Braunschweig numbers" data-i18n-aria-label="clipper.round.label">
+          <li>
+            <strong data-i18n="clipper.round.pool.value">60,495</strong>
+            <h3 data-i18n="clipper.round.pool.title">Candidate sites</h3>
+            <p data-i18n="clipper.round.pool.body">All feasible sites on the 10 m grid in Braunschweig, split into 29 proposal groups.</p>
+          </li>
+          <li>
+            <strong data-i18n="clipper.round.shortlist.value">≤ 1,024</strong>
+            <h3 data-i18n="clipper.round.shortlist.title">Shortlist per group</h3>
+            <p data-i18n="clipper.round.shortlist.body">Sites are ranked once by the demand they cover on their own. Sites that were used or became invalid are refilled from the same ranking.</p>
+          </li>
+          <li>
+            <strong data-i18n="clipper.round.check.value">exact</strong>
+            <h3 data-i18n="clipper.round.check.title">Gain and constraint check</h3>
+            <p data-i18n="clipper.round.check.body">For each shortlisted site, CLIPPER computes how much new demand it adds to the current plan. Exclusions, locks, group caps and minimum spacing are checked before insertion.</p>
+          </li>
+          <li>
+            <strong>+1</strong>
+            <h3 data-i18n="clipper.round.insert.title">Best allowed site enters</h3>
+            <p data-i18n="clipper.round.insert.body">The loop repeats until 600 sites are placed or no allowed site adds coverage.</p>
+          </li>
+        </ol>
+        <p class="clipper-round-note" data-i18n="clipper.round.note">The shortlist only limits which sites receive an exact evaluation, so every returned plan satisfies the active constraints. CLIPPER does not claim optimality. Full-set greedy, the comparison method, is also a heuristic.</p>
+        <div class="clipper-side-notes">
+          <div>
+            <h3 data-i18n="clipper.replaynote.title">Replay</h3>
+            <p data-i18n="clipper.replaynote.body">Each run stores the scenario, the policy settings, counters, the termination status and a fingerprint of the selected set. With the same inputs and fixed tie rules, a rerun reproduces the fingerprint. Three reruns of every state in every city (99 runs) gave identical coverage, step counts and termination reasons.</p>
+          </div>
+          <div>
+            <h3 data-i18n="clipper.auditnote.title">Missed-gain audit</h3>
+            <p data-i18n="clipper.auditnote.body">A cheap bound from the cached single-site scores flags rounds where the shortlist may have missed a better site. CLIPPER can then widen the pool or request an exact audit. That audit scans every candidate, costs about as much as full-set greedy and runs offline.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="research-section" id="replay">
+    <section class="research-section" id="results">
+      <div class="research-section-inner">
+        <div class="research-intro">
+          <div>
+            <p class="research-eyebrow" data-i18n="clipper.speed.eyebrow">Results</p>
+            <h2 data-i18n="clipper.speed.heading">Speedup over eleven policy states</h2>
+          </div>
+          <p class="research-lede" data-i18n="clipper.speed.body">Each city runs through a constructed chain of edits from E0 to E10. Exclusion zones and locked sites grow step by step. From E5 on, sites must keep a minimum network distance of 25 to 60 m, and from E8 on, busy hotspots get exclusion halos. Every state is recomputed from scratch. The edits are controlled benchmark steps and do not come from real planning meetings.</p>
+        </div>
+        <figure class="clipper-speed">
+          <div class="clipper-speed-legend" aria-hidden="true">
+            <span><i class="legend-circle"></i><span data-i18n="clipper.city.bs">Braunschweig</span></span>
+            <span><i class="legend-square"></i><span data-i18n="clipper.city.muc">Munich</span></span>
+            <span><i class="legend-tri"></i><span data-i18n="clipper.city.ber">Berlin</span></span>
+          </div>
+          <div class="chart-scroll">
+<svg class="clipper-speed-svg" viewBox="0 0 760 330" role="img" aria-labelledby="clipper-speed-title" xmlns="http://www.w3.org/2000/svg">
+<title id="clipper-speed-title" data-i18n="clipper.speed.svgTitle">CLIPPER-F speedup over full-set greedy for each state E0 to E10 in Braunschweig, Munich and Berlin</title>
+<rect class="chart-band" x="361.6" y="20" width="392.4" height="266"/>
+<text class="chart-band-label" x="369.6" y="36" data-i18n="clipper.speed.band">Network spacing active (25–60 m)</text>
+<line class="chart-grid" x1="52" x2="740" y1="286.0" y2="286.0"/><text class="chart-tick" x="44" y="290.0" text-anchor="end">0×</text>
+<line class="chart-grid" x1="52" x2="740" y1="241.7" y2="241.7"/><text class="chart-tick" x="44" y="245.7" text-anchor="end">15×</text>
+<line class="chart-grid" x1="52" x2="740" y1="197.3" y2="197.3"/><text class="chart-tick" x="44" y="201.3" text-anchor="end">30×</text>
+<line class="chart-grid" x1="52" x2="740" y1="153.0" y2="153.0"/><text class="chart-tick" x="44" y="157.0" text-anchor="end">45×</text>
+<line class="chart-grid" x1="52" x2="740" y1="108.7" y2="108.7"/><text class="chart-tick" x="44" y="112.7" text-anchor="end">60×</text>
+<line class="chart-grid" x1="52" x2="740" y1="64.3" y2="64.3"/><text class="chart-tick" x="44" y="68.3" text-anchor="end">75×</text>
+<line class="chart-grid" x1="52" x2="740" y1="20.0" y2="20.0"/><text class="chart-tick" x="44" y="24.0" text-anchor="end">90×</text>
+<text class="chart-tick" x="52.0" y="304" text-anchor="middle">E0</text>
+<text class="chart-tick" x="120.8" y="304" text-anchor="middle">E1</text>
+<text class="chart-tick" x="189.6" y="304" text-anchor="middle">E2</text>
+<text class="chart-tick" x="258.4" y="304" text-anchor="middle">E3</text>
+<text class="chart-tick" x="327.2" y="304" text-anchor="middle">E4</text>
+<text class="chart-tick" x="396.0" y="304" text-anchor="middle">E5</text>
+<text class="chart-tick" x="464.8" y="304" text-anchor="middle">E6</text>
+<text class="chart-tick" x="533.6" y="304" text-anchor="middle">E7</text>
+<text class="chart-tick" x="602.4" y="304" text-anchor="middle">E8</text>
+<text class="chart-tick" x="671.2" y="304" text-anchor="middle">E9</text>
+<text class="chart-tick" x="740.0" y="304" text-anchor="middle">E10</text>
+<text class="chart-axis" x="396.0" y="324" text-anchor="middle" data-i18n="clipper.speed.xLabel">Policy state in the constructed edit chain</text>
+<g class="chart-series"><polyline points="52.0,248.2 120.8,165.7 189.6,169.3 258.4,165.7 327.2,172.5 396.0,255.3 464.8,258.8 533.6,258.2 602.4,261.2 671.2,262.4 740.0,264.1" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round"/>
+<g class="chart-point"><circle cx="52.0" cy="248.2" r="4.5" fill="#257de0"/><circle class="chart-hit" cx="52.0" cy="248.2" r="11"/><title>Braunschweig · E0 · 12.8× · gap +0.377 pp</title></g>
+<g class="chart-point"><circle cx="120.8" cy="165.7" r="4.5" fill="#257de0"/><circle class="chart-hit" cx="120.8" cy="165.7" r="11"/><title>Braunschweig · E1 · 40.7× · gap +0.377 pp</title></g>
+<g class="chart-point"><circle cx="189.6" cy="169.3" r="4.5" fill="#257de0"/><circle class="chart-hit" cx="189.6" cy="169.3" r="11"/><title>Braunschweig · E2 · 39.5× · gap +0.377 pp</title></g>
+<g class="chart-point"><circle cx="258.4" cy="165.7" r="4.5" fill="#257de0"/><circle class="chart-hit" cx="258.4" cy="165.7" r="11"/><title>Braunschweig · E3 · 40.7× · gap +0.319 pp</title></g>
+<g class="chart-point"><circle cx="327.2" cy="172.5" r="4.5" fill="#257de0"/><circle class="chart-hit" cx="327.2" cy="172.5" r="11"/><title>Braunschweig · E4 · 38.4× · gap +0.319 pp</title></g>
+<g class="chart-point"><circle cx="396.0" cy="255.3" r="4.5" fill="#257de0"/><circle class="chart-hit" cx="396.0" cy="255.3" r="11"/><title>Braunschweig · E5 · 10.4× · gap +0.312 pp</title></g>
+<g class="chart-point"><circle cx="464.8" cy="258.8" r="4.5" fill="#257de0"/><circle class="chart-hit" cx="464.8" cy="258.8" r="11"/><title>Braunschweig · E6 · 9.2× · gap +0.266 pp</title></g>
+<g class="chart-point"><circle cx="533.6" cy="258.2" r="4.5" fill="#257de0"/><circle class="chart-hit" cx="533.6" cy="258.2" r="11"/><title>Braunschweig · E7 · 9.4× · gap +0.243 pp</title></g>
+<g class="chart-point"><circle cx="602.4" cy="261.2" r="4.5" fill="#257de0"/><circle class="chart-hit" cx="602.4" cy="261.2" r="11"/><title>Braunschweig · E8 · 8.4× · gap +0.079 pp</title></g>
+<g class="chart-point"><circle cx="671.2" cy="262.4" r="4.5" fill="#257de0"/><circle class="chart-hit" cx="671.2" cy="262.4" r="11"/><title>Braunschweig · E9 · 8.0× · gap -0.038 pp</title></g>
+<g class="chart-point"><circle cx="740.0" cy="264.1" r="4.5" fill="#257de0"/><circle class="chart-hit" cx="740.0" cy="264.1" r="11"/><title>Braunschweig · E10 · 7.4× · gap +0.064 pp</title></g>
+<text class="chart-label" x="199.6" y="191.3"><tspan data-i18n="clipper.city.bs">Braunschweig</tspan> 39.5×</text></g>
+<g class="chart-series"><polyline points="52.0,239.6 120.8,144.4 189.6,140.9 258.4,148.6 327.2,153.9 396.0,252.6 464.8,256.4 533.6,255.3 602.4,258.5 671.2,260.3 740.0,261.2" fill="none" stroke="#e76624" stroke-width="2" stroke-linejoin="round"/>
+<g class="chart-point"><rect x="47.5" y="235.1" width="9" height="9" rx="1" fill="#e76624"/><circle class="chart-hit" cx="52.0" cy="239.6" r="11"/><title>Munich · E0 · 15.7× · gap -0.010 pp</title></g>
+<g class="chart-point"><rect x="116.3" y="139.9" width="9" height="9" rx="1" fill="#e76624"/><circle class="chart-hit" cx="120.8" cy="144.4" r="11"/><title>Munich · E1 · 47.9× · gap -0.010 pp</title></g>
+<g class="chart-point"><rect x="185.1" y="136.4" width="9" height="9" rx="1" fill="#e76624"/><circle class="chart-hit" cx="189.6" cy="140.9" r="11"/><title>Munich · E2 · 49.1× · gap +0.016 pp</title></g>
+<g class="chart-point"><rect x="253.9" y="144.1" width="9" height="9" rx="1" fill="#e76624"/><circle class="chart-hit" cx="258.4" cy="148.6" r="11"/><title>Munich · E3 · 46.5× · gap +0.004 pp</title></g>
+<g class="chart-point"><rect x="322.7" y="149.4" width="9" height="9" rx="1" fill="#e76624"/><circle class="chart-hit" cx="327.2" cy="153.9" r="11"/><title>Munich · E4 · 44.7× · gap +0.004 pp</title></g>
+<g class="chart-point"><rect x="391.5" y="248.1" width="9" height="9" rx="1" fill="#e76624"/><circle class="chart-hit" cx="396.0" cy="252.6" r="11"/><title>Munich · E5 · 11.3× · gap +0.004 pp</title></g>
+<g class="chart-point"><rect x="460.3" y="251.9" width="9" height="9" rx="1" fill="#e76624"/><circle class="chart-hit" cx="464.8" cy="256.4" r="11"/><title>Munich · E6 · 10.0× · gap +0.004 pp</title></g>
+<g class="chart-point"><rect x="529.1" y="250.8" width="9" height="9" rx="1" fill="#e76624"/><circle class="chart-hit" cx="533.6" cy="255.3" r="11"/><title>Munich · E7 · 10.4× · gap +0.004 pp</title></g>
+<g class="chart-point"><rect x="597.9" y="254.0" width="9" height="9" rx="1" fill="#e76624"/><circle class="chart-hit" cx="602.4" cy="258.5" r="11"/><title>Munich · E8 · 9.3× · gap +0.004 pp</title></g>
+<g class="chart-point"><rect x="666.7" y="255.8" width="9" height="9" rx="1" fill="#e76624"/><circle class="chart-hit" cx="671.2" cy="260.3" r="11"/><title>Munich · E9 · 8.7× · gap +0.004 pp</title></g>
+<g class="chart-point"><rect x="735.5" y="256.7" width="9" height="9" rx="1" fill="#e76624"/><circle class="chart-hit" cx="740.0" cy="261.2" r="11"/><title>Munich · E10 · 8.4× · gap +0.004 pp</title></g>
+<text class="chart-label" x="199.6" y="128.9"><tspan data-i18n="clipper.city.muc">Munich</tspan> 49.1×</text></g>
+<g class="chart-series"><polyline points="52.0,201.2 120.8,45.4 189.6,36.8 258.4,71.7 327.2,71.1 396.0,223.3 464.8,227.2 533.6,229.0 602.4,232.8 671.2,235.8 740.0,239.6" fill="none" stroke="#00a888" stroke-width="2" stroke-linejoin="round"/>
+<g class="chart-point"><path d="M52.0,195.7 L57.5,205.7 L46.5,205.7 Z" fill="#00a888"/><circle class="chart-hit" cx="52.0" cy="201.2" r="11"/><title>Berlin · E0 · 28.7× · gap +0.002 pp</title></g>
+<g class="chart-point"><path d="M120.8,39.9 L126.3,49.9 L115.3,49.9 Z" fill="#00a888"/><circle class="chart-hit" cx="120.8" cy="45.4" r="11"/><title>Berlin · E1 · 81.4× · gap +0.002 pp</title></g>
+<g class="chart-point"><path d="M189.6,31.3 L195.1,41.3 L184.1,41.3 Z" fill="#00a888"/><circle class="chart-hit" cx="189.6" cy="36.8" r="11"/><title>Berlin · E2 · 84.3× · gap +0.002 pp</title></g>
+<g class="chart-point"><path d="M258.4,66.2 L263.9,76.2 L252.9,76.2 Z" fill="#00a888"/><circle class="chart-hit" cx="258.4" cy="71.7" r="11"/><title>Berlin · E3 · 72.5× · gap +0.002 pp</title></g>
+<g class="chart-point"><path d="M327.2,65.6 L332.7,75.6 L321.7,75.6 Z" fill="#00a888"/><circle class="chart-hit" cx="327.2" cy="71.1" r="11"/><title>Berlin · E4 · 72.7× · gap +0.002 pp</title></g>
+<g class="chart-point"><path d="M396.0,217.8 L401.5,227.8 L390.5,227.8 Z" fill="#00a888"/><circle class="chart-hit" cx="396.0" cy="223.3" r="11"/><title>Berlin · E5 · 21.2× · gap +0.000 pp</title></g>
+<g class="chart-point"><path d="M464.8,221.7 L470.3,231.7 L459.3,231.7 Z" fill="#00a888"/><circle class="chart-hit" cx="464.8" cy="227.2" r="11"/><title>Berlin · E6 · 19.9× · gap +0.000 pp</title></g>
+<g class="chart-point"><path d="M533.6,223.5 L539.1,233.5 L528.1,233.5 Z" fill="#00a888"/><circle class="chart-hit" cx="533.6" cy="229.0" r="11"/><title>Berlin · E7 · 19.3× · gap +0.000 pp</title></g>
+<g class="chart-point"><path d="M602.4,227.3 L607.9,237.3 L596.9,237.3 Z" fill="#00a888"/><circle class="chart-hit" cx="602.4" cy="232.8" r="11"/><title>Berlin · E8 · 18.0× · gap +0.000 pp</title></g>
+<g class="chart-point"><path d="M671.2,230.3 L676.7,240.3 L665.7,240.3 Z" fill="#00a888"/><circle class="chart-hit" cx="671.2" cy="235.8" r="11"/><title>Berlin · E9 · 17.0× · gap -0.001 pp</title></g>
+<g class="chart-point"><path d="M740.0,234.1 L745.5,244.1 L734.5,244.1 Z" fill="#00a888"/><circle class="chart-hit" cx="740.0" cy="239.6" r="11"/><title>Berlin · E10 · 15.7× · gap -0.001 pp</title></g>
+<text class="chart-label" x="199.6" y="24.8"><tspan data-i18n="clipper.city.ber">Berlin</tspan> 84.3×</text></g>
+</svg>
+          </div>
+          <figcaption data-i18n="clipper.speed.caption">CLIPPER-F (K = 1024) rollout time compared with full-set greedy under the same policy, per state. Hover a point for the coverage gap. Data from Table 2 of the paper.</figcaption>
+        </figure>
+        <div class="clipper-speed-facts">
+          <p data-i18n="clipper.speed.fact1">The largest speedups occur before spacing rules apply. With spacing and hotspot exclusions combined, CLIPPER-F is still at least 7.4 times faster.</p>
+          <p data-i18n="clipper.speed.fact2">For all eleven states of one city together, CLIPPER-F needs 16 to 20 seconds. Full-set greedy needs 4 to 10 minutes.</p>
+          <p data-i18n="clipper.speed.fact3">Per-state coverage gaps range from −0.038 to 0.377 percentage points. A negative gap means the two greedy runs took different paths. It does not show that CLIPPER is better.</p>
+        </div>
+        <details class="chart-table">
+          <summary data-i18n="clipper.speed.table">Show the full edit schedule and results as a table</summary>
+          <div class="fvr-table-wrap">
+            <table>
+              <thead>
+                <tr><th rowspan="2" data-i18n="clipper.table.state">State</th><th rowspan="2" data-i18n="clipper.table.core">Core exclusions (%)</th><th rowspan="2" data-i18n="clipper.table.lock">Locked (%)</th><th rowspan="2" data-i18n="clipper.table.hot">Hotspot halos</th><th rowspan="2" data-i18n="clipper.table.space">Spacing (m)</th><th colspan="2" data-i18n="clipper.city.bs">Braunschweig</th><th colspan="2" data-i18n="clipper.city.muc">Munich</th><th colspan="2">Berlin</th></tr>
+                <tr><th data-i18n="clipper.table.speedup">Speedup</th><th data-i18n="clipper.table.gap">Gap (pp)</th><th data-i18n="clipper.table.speedup">Speedup</th><th data-i18n="clipper.table.gap">Gap (pp)</th><th data-i18n="clipper.table.speedup">Speedup</th><th data-i18n="clipper.table.gap">Gap (pp)</th></tr>
+              </thead>
+              <tbody>
+<tr><th>E0</th><td>0</td><td>0</td><td>0</td><td>–</td><td>12.8×</td><td>0.377</td><td>15.7×</td><td>-0.010</td><td>28.7×</td><td>0.002</td></tr>
+<tr><th>E1</th><td>2.5</td><td>0</td><td>0</td><td>–</td><td>40.7×</td><td>0.377</td><td>47.9×</td><td>-0.010</td><td>81.4×</td><td>0.002</td></tr>
+<tr><th>E2</th><td>5</td><td>0</td><td>0</td><td>–</td><td>39.5×</td><td>0.377</td><td>49.1×</td><td>0.016</td><td>84.3×</td><td>0.002</td></tr>
+<tr><th>E3</th><td>5</td><td>10</td><td>0</td><td>–</td><td>40.7×</td><td>0.319</td><td>46.5×</td><td>0.004</td><td>72.5×</td><td>0.002</td></tr>
+<tr><th>E4</th><td>7.5</td><td>10</td><td>0</td><td>–</td><td>38.4×</td><td>0.319</td><td>44.7×</td><td>0.004</td><td>72.7×</td><td>0.002</td></tr>
+<tr><th>E5</th><td>7.5</td><td>15</td><td>0</td><td>25</td><td>10.4×</td><td>0.312</td><td>11.3×</td><td>0.004</td><td>21.2×</td><td>0.000</td></tr>
+<tr><th>E6</th><td>10</td><td>20</td><td>0</td><td>35</td><td>9.2×</td><td>0.266</td><td>10.0×</td><td>0.004</td><td>19.9×</td><td>0.000</td></tr>
+<tr><th>E7</th><td>12.5</td><td>20</td><td>0</td><td>45</td><td>9.4×</td><td>0.243</td><td>10.4×</td><td>0.004</td><td>19.3×</td><td>0.000</td></tr>
+<tr><th>E8</th><td>12.5</td><td>25</td><td>10</td><td>50</td><td>8.4×</td><td>0.079</td><td>9.3×</td><td>0.004</td><td>18.0×</td><td>0.000</td></tr>
+<tr><th>E9</th><td>15</td><td>30</td><td>15</td><td>55</td><td>8.0×</td><td>-0.038</td><td>8.7×</td><td>0.004</td><td>17.0×</td><td>-0.001</td></tr>
+<tr><th>E10</th><td>17.5</td><td>35</td><td>20</td><td>60</td><td>7.4×</td><td>0.064</td><td>8.4×</td><td>0.004</td><td>15.7×</td><td>-0.001</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="research-section research-soft" id="replay">
       <div class="research-section-inner">
         <div class="research-intro">
           <div>
             <p class="research-eyebrow" data-i18n="clipper.replay.eyebrow">Braunschweig replay</p>
-            <h2 data-i18n="clipper.replay.heading">See what changes when the policy changes.</h2>
+            <h2 data-i18n="clipper.replay.heading">One plan before and after five edits</h2>
           </div>
-          <p class="research-lede" data-i18n="clipper.replay.body">The same demand and candidate support are replayed as the scenario introduces forbidden sites, mandatory locks and minimum spacing. Switch between the recorded stages to inspect the resulting spatial plan.</p>
+          <p class="research-lede" data-i18n="clipper.replay.body">All four maps use the same demand and the same candidate sites. At E5 the scenario excludes 162 candidates, locks 90 sites and requires 25 m spacing. CLIPPER keeps 443 of the 600 original sites and places 157 new ones. This diagnostic replay runs on a 25 m grid.</p>
         </div>
 
         <div data-media-switcher>
@@ -122,25 +249,9 @@
           </div>
           <figure class="project-media-stage">
             <img data-media-image src="../../assets/projects/clipper/policy-demand.png" alt="Demand points and feasible support in Braunschweig">
-            <figcaption data-media-caption data-i18n="clipper.replay.demand.caption">Trip endpoints and feasible candidate support.</figcaption>
+            <figcaption data-media-caption data-i18n="clipper.replay.demand.caption">Trip endpoints and the sites where a parking zone could go.</figcaption>
           </figure>
         </div>
-      </div>
-    </section>
-
-    <section class="research-section research-soft">
-      <div class="research-section-inner">
-        <div class="media-copy-layout">
-          <div>
-            <p class="research-eyebrow" data-i18n="clipper.quality.eyebrow">Quality monitoring</p>
-            <h2 data-i18n="clipper.quality.heading">Shortlisting remains inspectable.</h2>
-          </div>
-          <p class="research-copy" data-i18n="clipper.quality.body">CLIPPER distinguishes fast online screening from exact offline auditing. The recorded edit chain shows that the shortlist can be expanded when the conservative proxy signals risk, while exact full-set checks remain available for high-stakes review.</p>
-        </div>
-        <figure class="wide-figure">
-          <img src="../../assets/projects/clipper/edit-chain.png" alt="Quality and proxy certificate values across sequential policy edits" data-i18n-alt="clipper.quality.figureAlt">
-          <figcaption data-i18n="clipper.quality.caption">Quality relative to full-set greedy remains stable across the replayed edit sequence.</figcaption>
-        </figure>
       </div>
     </section>
 
@@ -148,7 +259,7 @@
       <div class="research-section-inner resource-layout">
         <div>
           <p class="research-eyebrow" data-i18n="clipper.resources.eyebrow">Resources</p>
-          <h2 data-i18n="clipper.resources.heading">Paper and acceptance record.</h2>
+          <h2 data-i18n="clipper.resources.heading">Paper and accepted-paper listing</h2>
         </div>
         <div class="resource-list">
           <a href="https://arxiv.org/abs/2608.26819">
@@ -165,7 +276,7 @@
       <div class="research-section-inner citation-layout">
         <div>
           <p class="research-eyebrow" data-i18n="clipper.citation.eyebrow">Citation</p>
-          <h2 data-i18n="clipper.citation.heading">Accepted at ACM SIGSPATIAL 2026.</h2>
+          <h2 data-i18n="clipper.citation.heading">In press at ACM SIGSPATIAL 2026</h2>
         </div>
         <p>Julian Teusch, Jörg P. Müller, and Monika Sester. CLIPPER: Replayable Shortlisted Optimization for Repeated Spatial Coverage Planning. 34th ACM SIGSPATIAL International Conference on Advances in Geographic Information Systems, 2026. In press.</p>
       </div>

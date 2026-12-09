@@ -47,7 +47,7 @@
         <p class="subtitle">Source-Attributed Additive Probabilistic Forecasting on Dynamic Graphs</p>
         <p class="authors">Julian Teusch · Sören Schleibaum · Monika Sester · Sven Hartmann</p>
         <div class="lede">
-          <p>Forecasts on dynamic graphs guide operational decisions in mobility, environmental monitoring and energy systems. There, accuracy alone is not enough: operators also need predictive uncertainty and an inspectable account of which historical graph states the model routed into each forecast.</p>
+          <p>Forecasts on dynamic graphs guide operational decisions in mobility, environmental monitoring and energy systems. Operators in these fields need more than accurate numbers. They also need the predictive uncertainty and a record of which historical graph states the model routed into each forecast.</p>
           <p>RouteNAM is a probabilistic dynamic-graph forecaster whose explanation is built into the forward pass. The name combines target-specific source attribution (<em>Route</em>) with a neural additive model (<em>NAM</em>) that sets the parameters of the predictive distribution.</p>
         </div>
       </div>
@@ -128,7 +128,7 @@
       <div class="case-intro">
         <div>
           <p class="kicker">Case study · NYC Yellow Taxi</p>
-          <h2 id="case-title">One zone, one hour: which concept narrows the forecast?</h2>
+          <h2 id="case-title">Which concept narrows the forecast for one zone and one hour?</h2>
           <p>The paper illustrates the local report on a public NYC Yellow Taxi forecast. We follow one latent concept, concept 11, through that report in three steps: what it changes in the predictive distribution, which past state it reads, and how it moves each distribution parameter.</p>
         </div>
         <dl class="context">
@@ -215,8 +215,8 @@
             <div class="explain">
               <p class="step-count">Step 2 of 3</p>
               <h3>The same zone, four hours earlier</h3>
-              <p>For this target, concept 11 can draw on 46 candidate states. Its source posterior puts 0.916 of the probability on the zone's own state four hours earlier and 0.078 on the state three hours earlier. The zone's own history thus receives 0.994 in total; zone 226, linked by origin–destination flow, receives 0.004.</p>
-              <p>These sums are exact: the probabilities belong to a latent variable in the model, so a group such as one zone or one lag has the summed probability of the source falling into that group.</p>
+              <p>For this target, concept 11 can draw on 46 candidate states. Its source posterior puts 0.916 of the probability on the zone's own state four hours earlier and 0.078 on the state three hours earlier. The zone's own history thus receives 0.994 in total. Zone 226, linked by origin–destination flow, receives 0.004.</p>
+              <p>These sums are exact. The probabilities belong to a latent variable in the model, so the probability that the source falls into a group, such as one zone or one lag, is the sum over that group.</p>
               <dl class="readout">
                 <div class="blue"><dt>Own zone, 4 h earlier</dt><dd>0.916</dd></div>
                 <div class="blue"><dt>Own zone, 3 h earlier</dt><dd>0.078</dd></div>
@@ -257,7 +257,7 @@
         <p class="hint">With a step selected, <kbd>←</kbd> and <kbd>→</kbd> switch steps; <kbd>Home</kbd> and <kbd>End</kbd> jump to the first and last step.</p>
       </div>
 
-      <p class="caveat">The report describes the model's computation, not causal effects of past events. Concept numbers carry no fixed meaning; on real data, concept labels are descriptive proxies.</p>
+      <p class="caveat">Concept numbers carry no fixed meaning. On real data, concept labels are descriptive proxies.</p>
     </div>
   </section>
 
@@ -274,7 +274,7 @@
       <div class="findings">
         <article>
           <h3>Distribution scores</h3>
-          <p>NLL and CRPS are strictly proper scores for full predictive distributions. A dataset-level sign test finds a significant CRPS advantage for RouteNAM (10 of 11, p = 0.012); the NLL advantage (9 of 11, p = 0.065) misses the significance threshold. On point error (MAE), point-forecast baselines remain competitive.</p>
+          <p>NLL and CRPS are strictly proper scores for full predictive distributions. A dataset-level sign test finds a significant CRPS advantage for RouteNAM (10 of 11, p = 0.012). The NLL advantage (9 of 11, p = 0.065) misses the significance threshold. On point error (MAE), point-forecast baselines remain competitive.</p>
         </article>
         <article>
           <h3>Controlled ablations</h3>
@@ -282,10 +282,10 @@
         </article>
         <article>
           <h3>Synthetic ground truth</h3>
-          <p>A synthetic benchmark plants sources, concepts, effects and uncertainty signals, so explanation recovery can be measured directly. Compared with a separate additive model, RouteNAM puts more excess mass on planted sources (0.344 vs. 0.285) but recovers concepts and effects less well (correlation 0.706/0.622 vs. 0.816/0.790). The paper reads this as a trade-off between source recovery and concept/effect recovery; the two configurations differ in capacity and budget.</p>
+          <p>A synthetic benchmark plants sources, concepts, effects and uncertainty signals, so explanation recovery can be measured directly. Compared with a separate additive model, RouteNAM puts more excess mass on planted sources (0.344 vs. 0.285) but recovers concepts and effects less well (correlation 0.706/0.622 vs. 0.816/0.790). The paper reads this as a trade-off between recovering sources and recovering concepts and effects. The two configurations also differ in capacity and budget.</p>
         </article>
         <article>
-          <h3>Deliberate trade-offs</h3>
+          <h3>Accepted costs</h3>
           <p>Deterministic weights or a generic MLP head improve some averaged real-data scores. The full model accepts this cost to keep variational parameter uncertainty and the exact additive decomposition.</p>
         </article>
       </div>
