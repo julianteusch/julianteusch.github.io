@@ -17,6 +17,11 @@ const STATIC_PAGE_URLS = [
   `${SITE_URL}/projects/geofenced-mobility-facilities/`,
   `${SITE_URL}/privacy/`,
 ];
+const STATUS_LABELS = {
+  accepted: { label: "Accepted", key: "publication.status.accepted" },
+  "in-press": { label: "In press", key: "publication.status.inPress" },
+};
+
 const SKIP_FETCH = process.env.PUBLICATIONS_SKIP_FETCH === "1";
 const INDEX_FILE = process.env.PUBLICATIONS_INDEX || "index.html";
 const PROJECT_PAGE_URLS = new Map([
@@ -58,66 +63,72 @@ const CURATED_PUBLICATIONS = [
     type: "Conference Paper",
   },
 ];
-const CURATED_PREPRINTS = [
+// Papers that went from arXiv to proceedings, plus accepted papers that are not yet out.
+// status: "accepted" (camera-ready, proceedings not yet scheduled) or "in-press"
+// (proceedings DOI assigned but not yet resolvable). Remove the status once the DOI resolves.
+CURATED_PUBLICATIONS.push(
   {
-    title: "Freeze, Validate, Report: Auditing Urban Station Plans with Common Evidence",
-    year: 2026,
-    date: "2026-09-30",
-    authors: ["Julian Teusch", "Oliver Keszöcze"],
-    venue: "arXiv",
-    doi: "10.48550/arxiv.2609.39064",
-    url: "https://arxiv.org/abs/2609.39064",
-    abstract: "Freeze–Validate–Report compares urban station plans under a shared evaluation contract rather than plan-dependent inputs. Seven generators are assessed in Porto and Chicago using common validation evidence and a declared selection rule. Input-sensitivity checks and reproducible decision logs support auditability within that contract, not guarantees of stable deployment performance. Accepted at UrbanAI 2026, co-located with ACM SIGSPATIAL.",
-  },
-  {
-    title: "CLIPPER Beyond Shortlisting: Auditable Decision Support for Changing Municipal Micromobility Policies",
-    year: 2026,
-    date: "2026-09-30",
-    authors: ["Julian Teusch", "Jörg Philipp Müller", "Monika Sester"],
-    venue: "arXiv",
-    doi: "10.48550/arxiv.2609.39054",
-    url: "https://arxiv.org/abs/2609.39054",
-    abstract: "CLIPPER combines bounded candidate pools, exact constraint checks and optional full-set audits for changing municipal micromobility policies. Evaluations in Braunschweig, Munich and Berlin examine runtime, coverage and site-level changes across policy edits. Versioned inputs and explicit site-change reports inform a proposed municipal decision process; implementation still requires municipal assessment. Accepted at SpatialConnect 2026, co-located with ACM SIGSPATIAL.",
+    title: "RouteNAM: Source-Attributed Additive Probabilistic Forecasting on Dynamic Graphs",
+    year: 2027,
+    date: null,
+    status: "accepted",
+    authors: ["Julian Teusch", "Sören Schleibaum", "Monika Sester", "Sven Hartmann"],
+    venue: "KDD 2027 · ACM SIGKDD",
+    doi: null,
+    url: "https://arxiv.org/abs/2612.12883",
+    project_page: `${SITE_URL}/projects/routenam/`,
+    abstract: "Forecasts on dynamic graphs, such as taxi pickups in city zones, air quality at monitoring stations, or electricity load, often feed decisions that depend on the full forecast distribution, not only on its mean. Users then need to know which past observations a forecast relied on and how each of them changed the distribution, for example whether it raised the expected value or narrowed the spread. Graph neural forecasters do not answer this directly: they mix past observations inside hidden states, and attention weights show how much a past observation was used, but not what it changed. We introduce RouteNAM, a probabilistic graph forecaster whose explanation is part of its computation. It forecasts through a small number of learned concepts: each concept selects encoded past states of the graph with explicit probabilities, summarizes them in a scalar with its own uncertainty, and maps that scalar to separate effects on the parameters of the forecast distribution, such as its mean and spread. In a New York taxi forecast, one concept that draws on the zone's encoded state four hours before the forecast hour narrows the spread while barely changing the expected demand, which attention weights alone could not reveal. Among models that learn predictive distributions, RouteNAM achieves the best continuous ranked probability score (CRPS) on ten of eleven datasets. On all three datasets tested, removing the encoded states it ranks highest degrades the CRPS of the explained forecast more than removing matched control states.",
+    type: "Conference Paper",
   },
   {
     title: "CLIPPER: Replayable Shortlisted Optimization for Repeated Spatial Coverage Planning",
     year: 2026,
-    date: "2026-08-27",
+    date: null,
+    status: "in-press",
     authors: ["Julian Teusch", "Jörg Philipp Müller", "Monika Sester"],
-    venue: "arXiv",
-    doi: "10.48550/arxiv.2608.26819",
-    url: "https://arxiv.org/abs/2608.26819",
-    abstract: "Operational requirements developed with the City of Braunschweig frame municipal micromobility planning under geofenced exclusions, mandatory retained sites, spacing rules, and area-level caps. CLIPPER forms bounded candidate pools while recomputing exact current gains and checking every active constraint before selection. Across Braunschweig, Munich, and Berlin, it enables rapid, replayable comparison of recorded city-scale planning states while enforcing every encoded model constraint.",
-  },
-];
-
-// Published proceedings replace the preprint records; arXiv remains accessible.
-const proceedings = [
-  {
-    venue: "UrbanAI 2026 · ACM SIGSPATIAL",
+    venue: "ACM SIGSPATIAL 2026 · Research Track",
+    // Proceedings DOI 10.1145/3841645.3843432 is assigned but not registered yet (checked 2026-12-09).
     doi: null,
-    links: [{ label: "Author preprint (PDF)", key: "inpress.preprint", href: `${SITE_URL}/assets/papers/urbanai-2026-author-preprint.pdf` }],
+    url: "https://arxiv.org/abs/2608.26819",
+    project_page: `${SITE_URL}/projects/clipper/`,
+    abstract: "Operational requirements developed with the City of Braunschweig frame municipal micromobility planning under geofenced exclusions, mandatory retained sites, spacing rules, and area-level caps. CLIPPER forms bounded candidate pools while recomputing exact current gains and checking every active constraint before selection. Across Braunschweig, Munich, and Berlin, it enables rapid, replayable comparison of recorded city-scale planning states while enforcing every encoded model constraint.",
+    type: "Conference Paper",
   },
   {
+    title: "Freeze, Validate, Report: Auditing Urban Station Plans with Common Evidence",
+    year: 2026,
+    date: "2026-11-03",
+    authors: ["Julian Teusch", "Oliver Keszöcze"],
+    venue: "UrbanAI 2026 · ACM SIGSPATIAL",
+    doi: "10.1145/3849742.3856080",
+    url: "https://doi.org/10.1145/3849742.3856080",
+    pages: "90-99",
+    project_page: `${SITE_URL}/projects/freeze-validate-report/`,
+    links: [
+      { label: "arXiv", href: "https://arxiv.org/abs/2609.39064" },
+      { label: "Author preprint (PDF)", key: "inpress.preprint", href: `${SITE_URL}/assets/papers/urbanai-2026-author-preprint.pdf` },
+    ],
+    abstract: "Freeze–Validate–Report compares urban station plans under a shared evaluation contract rather than plan-dependent inputs. Seven generators are assessed in Porto and Chicago using common validation evidence and a declared selection rule. Input-sensitivity checks and reproducible decision logs support auditability within that contract, not guarantees of stable deployment performance. Published at UrbanAI 2026, co-located with ACM SIGSPATIAL.",
+    type: "Conference Paper",
+  },
+  {
+    title: "CLIPPER Beyond Shortlisting: Auditable Decision Support for Changing Municipal Micromobility Policies",
+    year: 2026,
+    date: "2026-11-02",
+    authors: ["Julian Teusch", "Jörg Philipp Müller", "Monika Sester"],
     venue: "SpatialConnect 2026 · ACM SIGSPATIAL",
     doi: "10.1145/3849741.3856138",
-    links: [{ label: "Author preprint (PDF)", key: "inpress.preprint", href: `${SITE_URL}/assets/papers/clipper-spatialconnect-2026-author-preprint.pdf` }],
+    url: "https://doi.org/10.1145/3849741.3856138",
+    pages: "21-30",
+    links: [
+      { label: "arXiv", href: "https://arxiv.org/abs/2609.39054" },
+      { label: "Author preprint (PDF)", key: "inpress.preprint", href: `${SITE_URL}/assets/papers/clipper-spatialconnect-2026-author-preprint.pdf` },
+    ],
+    abstract: "CLIPPER combines bounded candidate pools, exact constraint checks and optional full-set audits for changing municipal micromobility policies. Evaluations in Braunschweig, Munich and Berlin examine runtime, coverage and site-level changes across policy edits. Versioned inputs and explicit site-change reports inform a proposed municipal decision process; implementation still requires municipal assessment. Published at SpatialConnect 2026, co-located with ACM SIGSPATIAL.",
+    type: "Conference Paper",
   },
-  { venue: "ACM SIGSPATIAL 2026 · Research Track", doi: "10.1145/3841645.3843432", links: [] },
-];
-CURATED_PUBLICATIONS.push(...CURATED_PREPRINTS.splice(0).map((paper, index) => ({
-  ...paper,
-  venue: proceedings[index].venue,
-  doi: proceedings[index].doi,
-  url: proceedings[index].doi ? `https://doi.org/${proceedings[index].doi}` : paper.url,
-  date: index === 1 ? "2026-11-02" : null,
-  type: "Conference Paper",
-  links: [
-    ...(proceedings[index].doi ? [{ label: "arXiv", href: paper.url }] : []),
-    ...proceedings[index].links,
-  ],
-})));
-PROJECT_PAGE_URLS.set("10.1145/3841645.3843432", `${SITE_URL}/projects/clipper/`);
+);
+const CURATED_PREPRINTS = [];
 
 OPENALEX_URL.searchParams.set("filter", `author.orcid:${ORCID}`);
 OPENALEX_URL.searchParams.set("sort", "publication_year:desc,publication_date:desc");
@@ -173,6 +184,7 @@ const supersededPreprintDois = new Set([
   "10.48550/arxiv.2609.39064",
   "10.2139/ssrn.4745247",
   "10.48550/arxiv.2608.20802",
+  "10.48550/arxiv.2612.12883",
 ]);
 const preferredPreprintDois = new Map([
   [
@@ -230,10 +242,13 @@ if (SKIP_FETCH && !existingData) {
   throw new Error(`PUBLICATIONS_SKIP_FETCH=1 needs an existing ${OUTPUT}`);
 }
 
-// Newest first by year, then by date; works without a date sort after dated works of the same year.
+// Newest first by year, then by date.
 function compareWorks(a, b) {
   const byYear = Number(b.year || 0) - Number(a.year || 0);
   if (byYear) return byYear;
+  // Accepted and in-press papers have no publication date yet and are the newest of their year.
+  const byStatus = Number(Boolean(b.status)) - Number(Boolean(a.status));
+  if (byStatus) return byStatus;
   const byDate = String(b.date || "").localeCompare(String(a.date || ""));
   if (byDate) return byDate;
   return String(a.title).localeCompare(String(b.title));
@@ -461,8 +476,15 @@ function normalizeCuratedWork(work, section) {
     citations: work.citations ?? 0,
     abstract: work.abstract || "",
     type: section === "preprints" ? "Preprint" : (work.type || "Publication"),
+    ...(work.status ? { status: work.status } : {}),
+    ...(work.project_page ? { project_page: work.project_page } : {}),
     ...(work.links?.length ? { links: work.links } : {}),
   };
+}
+
+function renderStatus(publication) {
+  const status = STATUS_LABELS[publication.status];
+  return status ? `<span class="publication-status" data-i18n="${status.key}">${status.label}</span>` : "";
 }
 
 async function writePublicationPages(items, section) {
@@ -530,7 +552,7 @@ function renderListItem(publication) {
             <div class="publication-content">
               <h3><a href="${escapeHtml(url)}">${escapeHtml(publication.title)}</a></h3>
               <p class="publication-authors">${authors}</p>
-              <p class="publication-meta">${[details, ...links].filter(Boolean).join(" · ")}</p>
+              <p class="publication-meta">${[details, renderStatus(publication), ...links].filter(Boolean).join(" · ")}</p>
             </div>
           </li>`;
 }
@@ -547,12 +569,12 @@ function renderPublicationPage(publication) {
     : { anchor: "publications", label: "All publications", translationKey: "paper.allPublications" };
   const abstract = publication.abstract || "The abstract is available on the linked record.";
   const abstractTranslation = publication.abstract ? "" : ' data-i18n="paper.abstractFallback"';
-  const projectPageUrl = PROJECT_PAGE_URLS.get(publication.doi?.toLowerCase());
+  const projectPageUrl = publication.project_page || PROJECT_PAGE_URLS.get(publication.doi?.toLowerCase());
   const publicationMetadata = [
     publication.venue && escapeHtml(publication.venue),
     publication.volume && `<span data-i18n="publication.volume" data-i18n-value="${escapeHtml(publication.volume)}">Vol. ${escapeHtml(publication.volume)}</span>`,
     publication.pages && `<span data-i18n="publication.pages" data-i18n-value="${escapeHtml(publication.pages)}">pp. ${escapeHtml(publication.pages)}</span>`,
-  ].filter(Boolean).join(", ");
+  ].filter(Boolean).join(", ") + (publication.status ? ` · ${renderStatus(publication)}` : "");
   const citationMeta = [
     ["citation_title", publication.title],
     ...publication.authors.map((author) => ["citation_author", author]),

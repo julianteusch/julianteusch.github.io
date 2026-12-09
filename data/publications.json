@@ -2,8 +2,87 @@
   "source": "OpenAlex and curated records",
   "source_url": "https://openalex.org/authors/orcid:0000-0002-4103-8430",
   "orcid": "0000-0002-4103-8430",
-  "updated_at": "2026-12-08T11:24:38.640Z",
+  "updated_at": "2026-12-09T16:19:53.223Z",
   "publications": [
+    {
+      "title": "RouteNAM: Source-Attributed Additive Probabilistic Forecasting on Dynamic Graphs",
+      "year": 2027,
+      "date": null,
+      "slug": "2027-routenam-source-attributed-additive-probabilistic-forecasting-on-dynamic-graphs",
+      "page_url": "https://julianteusch.github.io/publications/2027-routenam-source-attributed-additive-probabilistic-forecasting-on-dynamic-graphs/",
+      "authors": [
+        "Julian Teusch",
+        "Sören Schleibaum",
+        "Monika Sester",
+        "Sven Hartmann"
+      ],
+      "venue": "KDD 2027 · ACM SIGKDD",
+      "doi": null,
+      "url": "https://arxiv.org/abs/2612.12883",
+      "volume": "",
+      "issue": "",
+      "pages": "",
+      "citations": 0,
+      "abstract": "Forecasts on dynamic graphs, such as taxi pickups in city zones, air quality at monitoring stations, or electricity load, often feed decisions that depend on the full forecast distribution, not only on its mean. Users then need to know which past observations a forecast relied on and how each of them changed the distribution, for example whether it raised the expected value or narrowed the spread. Graph neural forecasters do not answer this directly: they mix past observations inside hidden states, and attention weights show how much a past observation was used, but not what it changed. We introduce RouteNAM, a probabilistic graph forecaster whose explanation is part of its computation. It forecasts through a small number of learned concepts: each concept selects encoded past states of the graph with explicit probabilities, summarizes them in a scalar with its own uncertainty, and maps that scalar to separate effects on the parameters of the forecast distribution, such as its mean and spread. In a New York taxi forecast, one concept that draws on the zone's encoded state four hours before the forecast hour narrows the spread while barely changing the expected demand, which attention weights alone could not reveal. Among models that learn predictive distributions, RouteNAM achieves the best continuous ranked probability score (CRPS) on ten of eleven datasets. On all three datasets tested, removing the encoded states it ranks highest degrades the CRPS of the explained forecast more than removing matched control states.",
+      "type": "Conference Paper",
+      "status": "accepted",
+      "project_page": "https://julianteusch.github.io/projects/routenam/"
+    },
+    {
+      "title": "CLIPPER: Replayable Shortlisted Optimization for Repeated Spatial Coverage Planning",
+      "year": 2026,
+      "date": null,
+      "slug": "2026-clipper-replayable-shortlisted-optimization-for-repeated-spatial-coverage-planning",
+      "page_url": "https://julianteusch.github.io/publications/2026-clipper-replayable-shortlisted-optimization-for-repeated-spatial-coverage-planning/",
+      "authors": [
+        "Julian Teusch",
+        "Jörg Philipp Müller",
+        "Monika Sester"
+      ],
+      "venue": "ACM SIGSPATIAL 2026 · Research Track",
+      "doi": null,
+      "url": "https://arxiv.org/abs/2608.26819",
+      "volume": "",
+      "issue": "",
+      "pages": "",
+      "citations": 0,
+      "abstract": "Operational requirements developed with the City of Braunschweig frame municipal micromobility planning under geofenced exclusions, mandatory retained sites, spacing rules, and area-level caps. CLIPPER forms bounded candidate pools while recomputing exact current gains and checking every active constraint before selection. Across Braunschweig, Munich, and Berlin, it enables rapid, replayable comparison of recorded city-scale planning states while enforcing every encoded model constraint.",
+      "type": "Conference Paper",
+      "status": "in-press",
+      "project_page": "https://julianteusch.github.io/projects/clipper/"
+    },
+    {
+      "title": "Freeze, Validate, Report: Auditing Urban Station Plans with Common Evidence",
+      "year": 2026,
+      "date": "2026-11-03",
+      "slug": "2026-freeze-validate-report-auditing-urban-station-plans-with-common-evidence",
+      "page_url": "https://julianteusch.github.io/publications/2026-freeze-validate-report-auditing-urban-station-plans-with-common-evidence/",
+      "authors": [
+        "Julian Teusch",
+        "Oliver Keszöcze"
+      ],
+      "venue": "UrbanAI 2026 · ACM SIGSPATIAL",
+      "doi": "10.1145/3849742.3856080",
+      "url": "https://doi.org/10.1145/3849742.3856080",
+      "volume": "",
+      "issue": "",
+      "pages": "90-99",
+      "citations": 0,
+      "abstract": "Freeze–Validate–Report compares urban station plans under a shared evaluation contract rather than plan-dependent inputs. Seven generators are assessed in Porto and Chicago using common validation evidence and a declared selection rule. Input-sensitivity checks and reproducible decision logs support auditability within that contract, not guarantees of stable deployment performance. Published at UrbanAI 2026, co-located with ACM SIGSPATIAL.",
+      "type": "Conference Paper",
+      "project_page": "https://julianteusch.github.io/projects/freeze-validate-report/",
+      "links": [
+        {
+          "label": "arXiv",
+          "href": "https://arxiv.org/abs/2609.39064"
+        },
+        {
+          "label": "Author preprint (PDF)",
+          "key": "inpress.preprint",
+          "href": "https://julianteusch.github.io/assets/papers/urbanai-2026-author-preprint.pdf"
+        }
+      ]
+    },
     {
       "title": "CLIPPER Beyond Shortlisting: Auditable Decision Support for Changing Municipal Micromobility Policies",
       "year": 2026,
@@ -20,9 +99,9 @@
       "url": "https://doi.org/10.1145/3849741.3856138",
       "volume": "",
       "issue": "",
-      "pages": "",
+      "pages": "21-30",
       "citations": 0,
-      "abstract": "CLIPPER combines bounded candidate pools, exact constraint checks and optional full-set audits for changing municipal micromobility policies. Evaluations in Braunschweig, Munich and Berlin examine runtime, coverage and site-level changes across policy edits. Versioned inputs and explicit site-change reports inform a proposed municipal decision process; implementation still requires municipal assessment. Accepted at SpatialConnect 2026, co-located with ACM SIGSPATIAL.",
+      "abstract": "CLIPPER combines bounded candidate pools, exact constraint checks and optional full-set audits for changing municipal micromobility policies. Evaluations in Braunschweig, Munich and Berlin examine runtime, coverage and site-level changes across policy edits. Versioned inputs and explicit site-change reports inform a proposed municipal decision process; implementation still requires municipal assessment. Published at SpatialConnect 2026, co-located with ACM SIGSPATIAL.",
       "type": "Conference Paper",
       "links": [
         {
@@ -81,60 +160,6 @@
       "citations": 0,
       "abstract": "This study investigates the impact of local micromobility regulations on service demand in German cities. Using robust Difference-in-Differences (DiD) analyses we analyze the impact of two different policy regulations 30 days before and after their implementation. Our findings suggest that fleet size caps significantly reduce total trips without affecting average utilization, while parking zone policies have no measurable impact on either metric. These results highlight the trade-offs between supply-side restrictions and operational rules, offering actionable insights for urban mobility governance. The study underscores the importance of balancing regulatory measures to address public concerns without stifling micromobility’s benefits. Future research could explore long-term impacts, user adaptation, and environmental outcomes to further inform policy design.",
       "type": "Publication"
-    },
-    {
-      "title": "CLIPPER: Replayable Shortlisted Optimization for Repeated Spatial Coverage Planning",
-      "year": 2026,
-      "date": null,
-      "slug": "2026-clipper-replayable-shortlisted-optimization-for-repeated-spatial-coverage-planning",
-      "page_url": "https://julianteusch.github.io/publications/2026-clipper-replayable-shortlisted-optimization-for-repeated-spatial-coverage-planning/",
-      "authors": [
-        "Julian Teusch",
-        "Jörg Philipp Müller",
-        "Monika Sester"
-      ],
-      "venue": "ACM SIGSPATIAL 2026 · Research Track",
-      "doi": "10.1145/3841645.3843432",
-      "url": "https://doi.org/10.1145/3841645.3843432",
-      "volume": "",
-      "issue": "",
-      "pages": "",
-      "citations": 0,
-      "abstract": "Operational requirements developed with the City of Braunschweig frame municipal micromobility planning under geofenced exclusions, mandatory retained sites, spacing rules, and area-level caps. CLIPPER forms bounded candidate pools while recomputing exact current gains and checking every active constraint before selection. Across Braunschweig, Munich, and Berlin, it enables rapid, replayable comparison of recorded city-scale planning states while enforcing every encoded model constraint.",
-      "type": "Conference Paper",
-      "links": [
-        {
-          "label": "arXiv",
-          "href": "https://arxiv.org/abs/2608.26819"
-        }
-      ]
-    },
-    {
-      "title": "Freeze, Validate, Report: Auditing Urban Station Plans with Common Evidence",
-      "year": 2026,
-      "date": null,
-      "slug": "2026-freeze-validate-report-auditing-urban-station-plans-with-common-evidence",
-      "page_url": "https://julianteusch.github.io/publications/2026-freeze-validate-report-auditing-urban-station-plans-with-common-evidence/",
-      "authors": [
-        "Julian Teusch",
-        "Oliver Keszöcze"
-      ],
-      "venue": "UrbanAI 2026 · ACM SIGSPATIAL",
-      "doi": null,
-      "url": "https://arxiv.org/abs/2609.39064",
-      "volume": "",
-      "issue": "",
-      "pages": "",
-      "citations": 0,
-      "abstract": "Freeze–Validate–Report compares urban station plans under a shared evaluation contract rather than plan-dependent inputs. Seven generators are assessed in Porto and Chicago using common validation evidence and a declared selection rule. Input-sensitivity checks and reproducible decision logs support auditability within that contract, not guarantees of stable deployment performance. Accepted at UrbanAI 2026, co-located with ACM SIGSPATIAL.",
-      "type": "Conference Paper",
-      "links": [
-        {
-          "label": "Author preprint (PDF)",
-          "key": "inpress.preprint",
-          "href": "https://julianteusch.github.io/assets/papers/urbanai-2026-author-preprint.pdf"
-        }
-      ]
     },
     {
       "title": "Unlocking Capacity: The Role of Online Platforms in Optimizing Capacity Utilization of Access-based Services",

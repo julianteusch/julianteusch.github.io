@@ -553,3 +553,8 @@ h1 {
     gap: 0;
   }
 }
+
+.publication-status {
+  color: var(--ink);
+  font-weight: 600;
+}
