@@ -38,7 +38,7 @@
         <p class="subtitle" lang="en">Source-Attributed Additive Probabilistic Forecasting on Dynamic Graphs</p>
         <p class="authors">Julian Teusch · Sören Schleibaum · Monika Sester · Sven Hartmann</p>
         <div class="lede">
-          <p>Prognosen auf dynamischen Graphen stützen operative Entscheidungen in Mobilität, Umweltmonitoring und Energiesystemen. Genauigkeit allein reicht dort nicht: Betreiber brauchen auch die Unsicherheit der Prognose und eine überprüfbare Auskunft darüber, welche vergangenen Graphzustände das Modell in jede einzelne Prognose geleitet hat.</p>
+          <p>Prognosen auf dynamischen Graphen stützen operative Entscheidungen in Mobilität, Umweltmonitoring und Energiesystemen. Betreiber brauchen dort mehr als genaue Zahlen. Sie brauchen auch die Unsicherheit der Prognose und eine überprüfbare Auskunft darüber, welche vergangenen Graphzustände das Modell in jede einzelne Prognose geleitet hat.</p>
           <p>RouteNAM ist ein probabilistisches Prognosemodell für dynamische Graphen, dessen Erklärung Teil der Vorwärtsrechnung ist. Der Name verbindet zielspezifische Quellenzuordnung (<em>Route</em>) mit einem neuronalen additiven Modell (<em>NAM</em>), das die Parameter der Prognoseverteilung bestimmt.</p>
         </div>
       </div>
@@ -59,7 +59,7 @@
     <div class="wrap">
       <p class="kicker">Die Idee</p>
       <h2 id="idea-title">Drei Fragen an eine Prognose</h2>
-      <p class="section-lede">Ein Prognosemodell für dynamische Graphen sagt für jeden Knoten den nächsten Wert voraus: Abholungen in einer Taxizone, einen Sensormesswert, die Last einer Stromzeitreihe. Für eine einzelne Zielgröße trennt das Paper drei Fragen, die oft vermischt werden. RouteNAM beantwortet jede davon aus Größen seiner eigenen Berechnung und nicht über eine Maske, die erst nach der Vorhersage angepasst wird.</p>
+      <p class="section-lede">Ein Prognosemodell für dynamische Graphen sagt für jeden Knoten den nächsten Wert voraus: Abholungen in einer Taxizone, einen Sensormesswert, die Last einer Stromzeitreihe. Für eine einzelne Zielgröße trennt das Paper drei Fragen, die oft vermischt werden. RouteNAM beantwortet jede davon aus Größen seiner eigenen Berechnung. Eine nachträglich angepasste Maske braucht es dafür nicht.</p>
       <ol class="questions">
         <li>
           <span class="q-num" aria-hidden="true">1</span>
@@ -119,7 +119,7 @@
       <div class="case-intro">
         <div>
           <p class="kicker">Fallstudie · NYC Yellow Taxi</p>
-          <h2 id="case-title">Eine Zone, eine Stunde: Welches Konzept macht die Prognose schmaler?</h2>
+          <h2 id="case-title">Welches Konzept macht die Prognose für eine Zone und eine Stunde schmaler?</h2>
           <p>Das Paper zeigt den lokalen Bericht an einer öffentlichen Prognose für New Yorker Yellow Taxis. Wir verfolgen ein latentes Konzept, Konzept 11, in drei Schritten durch diesen Bericht: was es an der Prognoseverteilung ändert, welchen vergangenen Zustand es liest und wie es die einzelnen Verteilungsparameter verschiebt.</p>
         </div>
         <dl class="context">
@@ -206,8 +206,8 @@
             <div class="explain">
               <p class="step-count">Schritt 2 von 3</p>
               <h3>Dieselbe Zone, vier Stunden zuvor</h3>
-              <p>Für diese Zielgröße stehen Konzept 11 46 mögliche Zustände zur Wahl. Sein Quellen-Posterior legt 0,916 der Wahrscheinlichkeit auf den Zustand derselben Zone vier Stunden zuvor und 0,078 auf den Zustand drei Stunden zuvor. Auf den eigenen Verlauf der Zone entfallen damit zusammen 0,994; Zone 226, über einen Start-Ziel-Fluss verbunden, erhält 0,004.</p>
-              <p>Diese Summen sind exakt: Die Wahrscheinlichkeiten gehören zu einer latenten Variable im Modell. Für eine Gruppe wie eine Zone oder einen Lag ergibt ihre Summe die Wahrscheinlichkeit, dass die Quelle in diese Gruppe fällt.</p>
+              <p>Für diese Zielgröße stehen Konzept 11 46 mögliche Zustände zur Wahl. Sein Quellen-Posterior legt 0,916 der Wahrscheinlichkeit auf den Zustand derselben Zone vier Stunden zuvor und 0,078 auf den Zustand drei Stunden zuvor. Auf den eigenen Verlauf der Zone entfallen damit zusammen 0,994. Zone 226, über einen Start-Ziel-Fluss verbunden, erhält 0,004.</p>
+              <p>Diese Summen sind exakt. Die Wahrscheinlichkeiten gehören zu einer latenten Variable im Modell. Für eine Gruppe wie eine Zone oder einen Lag ergibt ihre Summe die Wahrscheinlichkeit, dass die Quelle in diese Gruppe fällt.</p>
               <dl class="readout">
                 <div class="blue"><dt>Eigene Zone, 4 h zuvor</dt><dd>0,916</dd></div>
                 <div class="blue"><dt>Eigene Zone, 3 h zuvor</dt><dd>0,078</dd></div>
@@ -231,7 +231,7 @@
               <p class="step-count">Schritt 3 von 3</p>
               <h3>Der Größenparameter ändert sich, der Mittelwert kaum</h3>
               <p>Konzept 11 wirkt über eine gelernte Kurve je Verteilungsparameter, gemessen relativ zum Referenzwert c = 0. Beim Konzeptwert dieses Falls, 16,2 (gepunktete Linie), ist der Größen-Link deutlich positiv und der Zero-Inflation-Logit negativ. Der Mittelwert-Link bleibt nahe null.</p>
-              <p>Im negativ-binomialen Teil des Modells beträgt die Varianz <span style="white-space:nowrap"><i class="v">μ</i> + <i class="v">μ</i><sup>2</sup>/<i class="v">κ</i></span>. Ein größerer Größenparameter <i class="v">κ</i> bei gleichem Mittelwert <i class="v">μ</i> bedeutet weniger Überdispersion; das passt zur schmaleren Verteilung aus Schritt 1.</p>
+              <p>Im negativ-binomialen Teil des Modells beträgt die Varianz <span style="white-space:nowrap"><i class="v">μ</i> + <i class="v">μ</i><sup>2</sup>/<i class="v">κ</i></span>. Ein größerer Größenparameter <i class="v">κ</i> bei gleichem Mittelwert <i class="v">μ</i> bedeutet weniger Überdispersion. Das passt zur schmaleren Verteilung aus Schritt 1.</p>
               <dl class="readout">
                 <div><dt>Konzeptwert</dt><dd>16,2</dd></div>
                 <div class="orange"><dt>Größen-Link</dt><dd>positiv</dd></div>
@@ -248,7 +248,7 @@
         <p class="hint">Ist ein Schritt ausgewählt, wechseln <kbd>←</kbd> und <kbd>→</kbd> zwischen den Schritten; <kbd>Pos1</kbd> und <kbd>Ende</kbd> springen zum ersten und letzten Schritt.</p>
       </div>
 
-      <p class="caveat">Der Bericht beschreibt die Berechnung des Modells, keine kausalen Wirkungen vergangener Ereignisse. Konzeptnummern haben keine feste Bedeutung; auf realen Daten sind Konzeptbezeichnungen beschreibende Hilfsnamen.</p>
+      <p class="caveat">Konzeptnummern haben keine feste Bedeutung. Auf realen Daten sind Konzeptbezeichnungen beschreibende Hilfsnamen.</p>
     </div>
   </section>
 
@@ -265,18 +265,18 @@
       <div class="findings">
         <article>
           <h3>Bewertung der Verteilung</h3>
-          <p>NLL und CRPS sind strikt echte Bewertungsregeln (<span lang="en">strictly proper scoring rules</span>) für vollständige Prognoseverteilungen. Ein Vorzeichentest über die Datensätze zeigt einen signifikanten CRPS-Vorteil für RouteNAM (10 von 11, p = 0,012); der NLL-Vorteil (9 von 11, p = 0,065) verfehlt die Signifikanzschwelle. Beim Punktfehler (MAE) bleiben die Punktprognose-Modelle konkurrenzfähig.</p>
+          <p>NLL und CRPS sind strikt echte Bewertungsregeln (<span lang="en">strictly proper scoring rules</span>) für vollständige Prognoseverteilungen. Ein Vorzeichentest über die Datensätze zeigt einen signifikanten CRPS-Vorteil für RouteNAM (10 von 11, p = 0,012). Der NLL-Vorteil (9 von 11, p = 0,065) verfehlt die Signifikanzschwelle. Beim Punktfehler (MAE) bleiben die Punktprognose-Modelle konkurrenzfähig.</p>
         </article>
         <article>
           <h3>Kontrollierte Ablationen</h3>
-          <p>Auf drei realen Datensätzen steigen NLL und CRPS ohne die latente Quellenschicht um 11,8 % und 19,4 %. Mit gleichverteilter Zuordnung über dieselben Quellen schrumpft der Anstieg auf 0,4 % und 4,2 %; in diesen Vergleichen ist die gelernte Zuordnung also besser als gleichmäßiges Mitteln. Ohne Lag-Korrektur und Persistenzpfad steigt der MAE um 24,7 %.</p>
+          <p>Auf drei realen Datensätzen steigen NLL und CRPS ohne die latente Quellenschicht um 11,8 % und 19,4 %. Mit gleichverteilter Zuordnung über dieselben Quellen schrumpft der Anstieg auf 0,4 % und 4,2 %. In diesen Vergleichen ist die gelernte Zuordnung also besser als gleichmäßiges Mitteln. Ohne Lag-Korrektur und Persistenzpfad steigt der MAE um 24,7 %.</p>
         </article>
         <article>
           <h3>Synthetische Ground Truth</h3>
-          <p>Ein synthetischer Benchmark legt Quellen, Konzepte, Effekte und Unsicherheitssignale fest, sodass sich das Wiederfinden der Erklärung direkt messen lässt. Gegenüber einem separaten additiven Modell legt RouteNAM mehr Zusatzmasse auf die vorgegebenen Quellen (0,344 gegenüber 0,285), findet Konzepte und Effekte aber schlechter wieder (Korrelation 0,706/0,622 gegenüber 0,816/0,790). Das Paper deutet dies als Zielkonflikt zwischen Quellen und Konzepten/Effekten; beide Konfigurationen unterscheiden sich in Kapazität und Budget.</p>
+          <p>Ein synthetischer Benchmark legt Quellen, Konzepte, Effekte und Unsicherheitssignale fest, sodass sich das Wiederfinden der Erklärung direkt messen lässt. Gegenüber einem separaten additiven Modell legt RouteNAM mehr Zusatzmasse auf die vorgegebenen Quellen (0,344 gegenüber 0,285), findet Konzepte und Effekte aber schlechter wieder (Korrelation 0,706/0,622 gegenüber 0,816/0,790). Das Paper deutet dies als Zielkonflikt zwischen dem Wiederfinden von Quellen und dem von Konzepten und Effekten. Die beiden Konfigurationen unterscheiden sich zudem in Kapazität und Budget.</p>
         </article>
         <article>
-          <h3>Bewusste Zielkonflikte</h3>
+          <h3>Bewusst in Kauf genommen</h3>
           <p>Deterministische Gewichte oder ein generischer MLP-Kopf verbessern einige gemittelte Werte auf realen Daten. Das vollständige Modell nimmt das in Kauf, um variationale Parameterunsicherheit und die exakte additive Zerlegung zu behalten.</p>
         </article>
       </div>

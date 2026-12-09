@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="SPARC adds structured, calibrated uncertainty to human motion forecasting in a single forward pass." data-i18n-content="sparc.documentDescription">
+  <meta name="description" content="SPARC adds structured, calibrated uncertainty to a fast human motion forecaster in a single forward pass." data-i18n-content="sparc.documentDescription">
   <meta property="og:title" content="SPARC · Single-Pass Scaling for Motion Forecasting">
   <meta property="og:description" content="Structured, calibrated human-motion uncertainty in one forward pass.">
   <meta property="og:image" content="https://julianteusch.github.io/assets/projects/sparc/poster-preview.png">
@@ -11,6 +11,7 @@
   <title>SPARC · Julian Teusch</title>
   <link rel="canonical" href="https://julianteusch.github.io/projects/sparc/">
   <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../assets/project-charts.css">
   <link rel="stylesheet" href="sparc.css">
 </head>
 <body class="sparc-page">
@@ -20,6 +21,7 @@
       <nav class="project-nav" aria-label="Project navigation" data-i18n-aria-label="sparc.nav.label">
         <a href="#overview" data-i18n="sparc.nav.overview">Overview</a>
         <a href="#method" data-i18n="sparc.nav.method">Method</a>
+        <a href="#results" data-i18n="project.nav.results">Results</a>
         <a href="#slides" data-i18n="sparc.nav.slides">Slides</a>
         <a href="#resources" data-i18n="sparc.nav.resources">Resources</a>
       </nav>
@@ -43,7 +45,7 @@
           Sakif Hossain* · <strong>Julian Teusch*</strong> · Jörg P. Müller
           <span data-i18n="sparc.authors.note">* Equal contribution</span>
         </p>
-        <p class="sparc-summary" data-i18n="sparc.hero.summary">A fast deterministic motion forecaster becomes a structured, calibrated predictive density without Monte Carlo sampling or an ensemble loop.</p>
+        <p class="sparc-summary" data-i18n="sparc.hero.summary">SPARC adds calibrated uncertainty to a fast deterministic forecaster of human motion. It needs one forward pass, with no Monte Carlo sampling and no ensemble.</p>
         <div class="sparc-actions">
           <a class="primary-action" href="https://doi.org/10.1007/978-3-032-37350-2_6" data-i18n="sparc.action.paper">Published paper</a>
           <a href="https://arxiv.org/abs/2608.20802" data-i18n="sparc.action.arxiv">arXiv version</a>
@@ -59,14 +61,14 @@
       <div class="project-section-inner overview-layout">
         <div>
           <p class="project-eyebrow" data-i18n="sparc.overview.eyebrow">The problem</p>
-          <h2 data-i18n="sparc.overview.heading">Point forecasts do not say when they should be trusted.</h2>
+          <h2 data-i18n="sparc.overview.heading">When should a motion forecast be trusted?</h2>
         </div>
-        <p class="project-lede" data-i18n="sparc.overview.body">Human motion forecasting is a core component for planning around people. SPARC retains the speed of a deterministic backbone while adding an analytic epistemic signal, structured graph-temporal covariance and post-hoc split conformal calibration.</p>
+        <p class="project-lede" data-i18n="sparc.overview.body">Robots and other systems that act near people use forecasts of human motion. They also need to know how uncertain each forecast is. SPARC keeps the speed of a deterministic backbone. On top of it, SPARC computes an epistemic signal in closed form, models correlations between joints and time steps, and calibrates the resulting intervals with split conformal prediction.</p>
       </div>
       <div class="metric-band" aria-label="Selected results">
-        <div class="metric"><strong>1.00</strong><span data-i18n="sparc.metric.nll">NLL mean rank</span></div>
-        <div class="metric"><strong>2.69</strong><span data-i18n="sparc.metric.tradeoff">MPJPE + NLL mean rank</span></div>
-        <div class="metric"><strong>1.79×</strong><span data-i18n="sparc.metric.risk">MPJPE in the highest-κ decile</span></div>
+        <div class="metric"><strong>1.00</strong><span data-i18n="sparc.metric.nll">mean NLL rank over nine dataset/protocol blocks (best of 18 models)</span></div>
+        <div class="metric"><strong>2.69</strong><span data-i18n="sparc.metric.tradeoff">mean of MPJPE and NLL ranks (also best)</span></div>
+        <div class="metric"><strong>1.79×</strong><span data-i18n="sparc.metric.risk">MPJPE in the highest-κ decile, relative to the average (Human3.6M)</span></div>
         <div class="metric"><strong>1</strong><span data-i18n="sparc.metric.pass">forward pass at inference</span></div>
       </div>
     </section>
@@ -74,23 +76,90 @@
     <section class="project-section method-section" id="method">
       <div class="project-section-inner">
         <p class="project-eyebrow" data-i18n="sparc.method.eyebrow">Method</p>
-        <h2 data-i18n="sparc.method.heading">Structured uncertainty, calibrated in one pass.</h2>
+        <h2 data-i18n="sparc.method.heading">Three steps in one forward pass</h2>
         <div class="method-steps">
           <article>
             <span class="method-number">01</span>
             <h3 data-i18n="sparc.method.leverage.title">Bayesian leverage</h3>
-            <p data-i18n="sparc.method.leverage.body">A conjugate Bayesian last layer yields κₜ(x), an analytic measure of how strongly a test input is supported by the learned feature representation.</p>
+            <p data-i18n="sparc.method.leverage.body">A conjugate Bayesian last layer gives κₜ(x) in closed form. It measures how well the learned features support a test input at each forecast horizon.</p>
           </article>
           <article>
             <span class="method-number">02</span>
             <h3 data-i18n="sparc.method.structure.title">Preserved structure</h3>
-            <p data-i18n="sparc.method.structure.body">κₜ scales a graph-temporal covariance. Uncertainty expands where support is weak while correlations across joints and future steps remain intact.</p>
+            <p data-i18n="sparc.method.structure.body">κₜ scales a graph-temporal covariance. Where support is weak, the uncertainty grows. The correlations across joints and future time steps stay as they are.</p>
           </article>
           <article>
             <span class="method-number">03</span>
             <h3 data-i18n="sparc.method.calibration.title">Conformal calibration</h3>
-            <p data-i18n="sparc.method.calibration.body">Held-out residual quantiles turn predictive scales into 95% marginal tubes with finite-sample validity under exchangeability.</p>
+            <p data-i18n="sparc.method.calibration.body">Quantiles of held-out residuals turn the predicted scales into 95% marginal prediction tubes. Under exchangeability, this coverage holds in finite samples.</p>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="project-section rank-section" id="results">
+      <div class="project-section-inner">
+        <p class="project-eyebrow" data-i18n="sparc.rank.eyebrow">Benchmark</p>
+        <h2 data-i18n="sparc.rank.heading">How SPARC ranks against 17 other models</h2>
+        <div class="sparc-rank">
+          <figure>
+            <div class="chart-scroll">
+<svg class="sparc-rank-svg" viewBox="0 0 600 440" role="img" aria-labelledby="sparc-rank-title" xmlns="http://www.w3.org/2000/svg">
+<title id="sparc-rank-title" data-i18n="sparc.rank.svgTitle">Mean rank on point error (MPJPE) against mean rank on density quality (NLL) for 18 models across nine dataset and protocol blocks</title>
+<line class="chart-grid" x1="56" x2="576" y1="20.0" y2="20.0"/><text class="chart-tick" x="48" y="24.0" text-anchor="end">0</text>
+<line class="chart-grid" y1="20" y2="388" x1="56.0" x2="56.0"/><text class="chart-tick" y="406" x="56.0" text-anchor="middle">0</text>
+<line class="chart-grid" x1="56" x2="576" y1="81.3" y2="81.3"/><text class="chart-tick" x="48" y="85.3" text-anchor="end">3</text>
+<line class="chart-grid" y1="20" y2="388" x1="142.7" x2="142.7"/><text class="chart-tick" y="406" x="142.7" text-anchor="middle">3</text>
+<line class="chart-grid" x1="56" x2="576" y1="142.7" y2="142.7"/><text class="chart-tick" x="48" y="146.7" text-anchor="end">6</text>
+<line class="chart-grid" y1="20" y2="388" x1="229.3" x2="229.3"/><text class="chart-tick" y="406" x="229.3" text-anchor="middle">6</text>
+<line class="chart-grid" x1="56" x2="576" y1="204.0" y2="204.0"/><text class="chart-tick" x="48" y="208.0" text-anchor="end">9</text>
+<line class="chart-grid" y1="20" y2="388" x1="316.0" x2="316.0"/><text class="chart-tick" y="406" x="316.0" text-anchor="middle">9</text>
+<line class="chart-grid" x1="56" x2="576" y1="265.3" y2="265.3"/><text class="chart-tick" x="48" y="269.3" text-anchor="end">12</text>
+<line class="chart-grid" y1="20" y2="388" x1="402.7" x2="402.7"/><text class="chart-tick" y="406" x="402.7" text-anchor="middle">12</text>
+<line class="chart-grid" x1="56" x2="576" y1="326.7" y2="326.7"/><text class="chart-tick" x="48" y="330.7" text-anchor="end">15</text>
+<line class="chart-grid" y1="20" y2="388" x1="489.3" x2="489.3"/><text class="chart-tick" y="406" x="489.3" text-anchor="middle">15</text>
+<line class="chart-grid" x1="56" x2="576" y1="388.0" y2="388.0"/><text class="chart-tick" x="48" y="392.0" text-anchor="end">18</text>
+<line class="chart-grid" y1="20" y2="388" x1="576.0" x2="576.0"/><text class="chart-tick" y="406" x="576.0" text-anchor="middle">18</text>
+<text class="chart-axis" x="316.0" y="432" text-anchor="middle" data-i18n="sparc.rank.xLabel">Mean rank, point error (MPJPE) · lower is better</text>
+<text class="chart-axis" transform="translate(16 204.0) rotate(-90)" text-anchor="middle" data-i18n="sparc.rank.yLabel">Mean rank, density quality (NLL) · lower is better</text>
+<g class="chart-dot"><circle cx="283.9" cy="238.1" r="5"/><circle class="chart-hit" cx="283.9" cy="238.1" r="11"/><title>siMLPe (base) · MPJPE 7.89 · NLL 10.67</title></g>
+<g class="chart-dot"><circle cx="120.1" cy="144.9" r="5"/><circle class="chart-hit" cx="120.1" cy="144.9" r="11"/><title>MeanFT · MPJPE 2.22 · NLL 6.11</title></g>
+<text class="chart-label" x="130.1" y="148.9" text-anchor="start">MeanFT</text>
+<g class="chart-dot"><circle cx="317.7" cy="260.8" r="5"/><circle class="chart-hit" cx="317.7" cy="260.8" r="11"/><title>AuxTasks · MPJPE 9.06 · NLL 11.78</title></g>
+<g class="chart-dot"><circle cx="524.6" cy="342.6" r="5"/><circle class="chart-hit" cx="524.6" cy="342.6" r="11"/><title>Symplectic · MPJPE 16.22 · NLL 15.78</title></g>
+<g class="chart-dot"><circle cx="275.8" cy="233.4" r="5"/><circle class="chart-hit" cx="275.8" cy="233.4" r="11"/><title>DeFeeNet · MPJPE 7.61 · NLL 10.44</title></g>
+<g class="chart-dot"><circle cx="277.6" cy="204.0" r="5"/><circle class="chart-hit" cx="277.6" cy="204.0" r="11"/><title>GSPS · MPJPE 7.67 · NLL 9.00</title></g>
+<g class="chart-dot"><circle cx="351.2" cy="224.4" r="5"/><circle class="chart-hit" cx="351.2" cy="224.4" r="11"/><title>HumanMAC · MPJPE 10.22 · NLL 10.00</title></g>
+<g class="chart-dot"><circle cx="442.8" cy="260.8" r="5"/><circle class="chart-hit" cx="442.8" cy="260.8" r="11"/><title>SeSGCN · MPJPE 13.39 · NLL 11.78</title></g>
+<g class="chart-dot"><circle cx="293.5" cy="133.7" r="5"/><circle class="chart-hit" cx="293.5" cy="133.7" r="11"/><title>Deep ensemble · MPJPE 8.22 · NLL 5.56</title></g>
+<text class="chart-label" x="303.5" y="137.7" text-anchor="start">Deep ensemble</text>
+<g class="chart-dot"><circle cx="189.2" cy="81.3" r="5"/><circle class="chart-hit" cx="189.2" cy="81.3" r="11"/><title>Bridge-CQR · MPJPE 4.61 · NLL 3.00</title></g>
+<text class="chart-label" x="199.2" y="86.3" text-anchor="start">Bridge-CQR</text>
+<g class="chart-dot"><circle cx="489.3" cy="299.5" r="5"/><circle class="chart-hit" cx="489.3" cy="299.5" r="11"/><title>SkeletonDiffusion · MPJPE 15.00 · NLL 13.67</title></g>
+<g class="chart-dot"><circle cx="332.2" cy="183.6" r="5"/><circle class="chart-hit" cx="332.2" cy="183.6" r="11"/><title>BeLFusion · MPJPE 9.56 · NLL 8.00</title></g>
+<g class="chart-dot"><circle cx="415.4" cy="219.9" r="5"/><circle class="chart-hit" cx="415.4" cy="219.9" r="11"/><title>TransFusion · MPJPE 12.44 · NLL 9.78</title></g>
+<g class="chart-dot"><circle cx="231.1" cy="151.7" r="5"/><circle class="chart-hit" cx="231.1" cy="151.7" r="11"/><title>CoMusion · MPJPE 6.06 · NLL 6.44</title></g>
+<g class="chart-dot"><circle cx="261.4" cy="154.1" r="5"/><circle class="chart-hit" cx="261.4" cy="154.1" r="11"/><title>SPARD · MPJPE 7.11 · NLL 6.56</title></g>
+<g class="chart-dot"><circle cx="521.4" cy="351.6" r="5"/><circle class="chart-hit" cx="521.4" cy="351.6" r="11"/><title>MotionMap · MPJPE 16.11 · NLL 16.22</title></g>
+<g class="chart-dot"><circle cx="437.9" cy="331.2" r="5"/><circle class="chart-hit" cx="437.9" cy="331.2" r="11"/><title>SLD-HMP · MPJPE 13.22 · NLL 15.22</title></g>
+<g class="chart-dot is-focus"><circle cx="182.8" cy="40.4" r="7"/><circle class="chart-hit" cx="182.8" cy="40.4" r="11"/><title>SPARC · MPJPE 4.39 · NLL 1.00</title></g>
+<text class="chart-label is-focus" x="192.8" y="44.4" text-anchor="start">SPARC</text>
+</svg>
+            </div>
+            <figcaption data-i18n="sparc.rank.caption">Data from Table 1 of the paper. Hover a dot to see the model and its ranks.</figcaption>
+          </figure>
+          <div class="sparc-rank-copy">
+            <p data-i18n="sparc.rank.body1">Units differ between datasets, so the paper compares mean ranks over nine dataset/protocol blocks. Each dot is one model. Up and to the left is better.</p>
+            <p data-i18n="sparc.rank.body2">SPARC has the best mean NLL rank (1.00) and the best combined rank. It is not the most accurate point forecaster. MeanFT, a fine-tuned deterministic model, ranks better on MPJPE (2.22 against 4.39) but gives no calibrated uncertainty.</p>
+            <p data-i18n="sparc.rank.body3">On Human3.6M, the 10% of windows with the highest κ have 1.79 times the average MPJPE. Removing that decile lowers MPJPE by about 9%. The thresholds were tuned on held-out data, and the filter comes with no formal guarantee.</p>
+            <details class="chart-table">
+              <summary data-i18n="sparc.rank.table">Show all ranks as a table</summary>
+              <table>
+                <thead><tr><th data-i18n="sparc.rank.model">Model</th><th data-i18n="sparc.rank.mpjpe">MPJPE rank</th><th data-i18n="sparc.rank.nll">NLL rank</th></tr></thead>
+                <tbody><tr><th>SPARC</th><td>4.39</td><td>1.00</td></tr><tr><th>Bridge-CQR</th><td>4.61</td><td>3.00</td></tr><tr><th>Deep ensemble</th><td>8.22</td><td>5.56</td></tr><tr><th>MeanFT</th><td>2.22</td><td>6.11</td></tr><tr><th>CoMusion</th><td>6.06</td><td>6.44</td></tr><tr><th>SPARD</th><td>7.11</td><td>6.56</td></tr><tr><th>BeLFusion</th><td>9.56</td><td>8.00</td></tr><tr><th>GSPS</th><td>7.67</td><td>9.00</td></tr><tr><th>TransFusion</th><td>12.44</td><td>9.78</td></tr><tr><th>HumanMAC</th><td>10.22</td><td>10.00</td></tr><tr><th>DeFeeNet</th><td>7.61</td><td>10.44</td></tr><tr><th>siMLPe (base)</th><td>7.89</td><td>10.67</td></tr><tr><th>AuxTasks</th><td>9.06</td><td>11.78</td></tr><tr><th>SeSGCN</th><td>13.39</td><td>11.78</td></tr><tr><th>SkeletonDiffusion</th><td>15.00</td><td>13.67</td></tr><tr><th>SLD-HMP</th><td>13.22</td><td>15.22</td></tr><tr><th>Symplectic</th><td>16.22</td><td>15.78</td></tr><tr><th>MotionMap</th><td>16.11</td><td>16.22</td></tr></tbody>
+              </table>
+            </details>
+          </div>
         </div>
       </div>
     </section>
@@ -99,29 +168,29 @@
       <div class="project-section-inner">
         <div class="section-intro">
           <p class="project-eyebrow" data-i18n="sparc.animation.eyebrow">Animated explanations</p>
-          <h2 data-i18n="sparc.animation.heading">Watch uncertainty take shape.</h2>
-          <p data-i18n="sparc.animation.body">The technical deck contains five animated figures. They remain live here, including covariance scaling, calibration and low-versus-high κ examples.</p>
+          <h2 data-i18n="sparc.animation.heading">The method in five animations</h2>
+          <p data-i18n="sparc.animation.body">These animations come from the technical slides. They show covariance scaling, calibration and examples with low and high κ.</p>
         </div>
         <div class="animation-grid">
           <figure class="animation-feature animation-feature-wide">
             <img src="../../assets/projects/sparc/animations/slide30_low_high_kappa_intervals.gif" alt="Animated comparison of calibrated intervals for low and high kappa">
-            <figcaption data-i18n="sparc.animation.kappa">Higher κ produces visibly wider calibrated intervals.</figcaption>
+            <figcaption data-i18n="sparc.animation.kappa">With higher κ, the calibrated intervals get wider.</figcaption>
           </figure>
           <figure class="animation-feature">
             <img src="../../assets/projects/sparc/animations/slide13_diagonal_vs_structured_tubes.gif" alt="Animation comparing diagonal and structured uncertainty tubes" loading="lazy">
-            <figcaption data-i18n="sparc.animation.structure">Scale epistemics while preserving trajectory structure.</figcaption>
+            <figcaption data-i18n="sparc.animation.structure">Diagonal and structured tubes compared. Scaling by κ keeps the trajectory structure.</figcaption>
           </figure>
           <figure class="animation-feature">
             <img src="../../assets/projects/sparc/animations/slide17_hybrid_temporal_inflation.gif" alt="Animation of temporal covariance inflation" loading="lazy">
-            <figcaption data-i18n="sparc.animation.hybrid">Inflate temporal covariance where epistemic leverage is high.</figcaption>
+            <figcaption data-i18n="sparc.animation.hybrid">Temporal covariance is inflated where epistemic leverage is high.</figcaption>
           </figure>
           <figure class="animation-feature">
             <img src="../../assets/projects/sparc/animations/slide18_split_conformal_flow.gif" alt="Animation of split conformal calibration" loading="lazy">
-            <figcaption data-i18n="sparc.animation.conformal">Convert held-out residuals into calibrated 95% tubes.</figcaption>
+            <figcaption data-i18n="sparc.animation.conformal">Held-out residuals become calibrated 95% tubes.</figcaption>
           </figure>
           <figure class="animation-feature">
             <img src="../../assets/projects/sparc/animations/slide28_efficient_vs_wide_calibration.gif" alt="Animation comparing efficient and overly wide calibrated intervals" loading="lazy">
-            <figcaption data-i18n="sparc.animation.efficiency">Target coverage without needlessly wide intervals.</figcaption>
+            <figcaption data-i18n="sparc.animation.efficiency">Calibration reaches the target coverage without needlessly wide intervals.</figcaption>
           </figure>
         </div>
       </div>
@@ -131,8 +200,8 @@
       <div class="project-section-inner">
         <div class="section-intro deck-intro">
           <p class="project-eyebrow" data-i18n="sparc.deck.eyebrow">Technical presentation</p>
-          <h2 data-i18n="sparc.deck.heading">Explore both SPARC presentations.</h2>
-          <p data-i18n="sparc.deck.body">Switch between the extended technical deck and the updated 5-minute spotlight. Animated figures remain live inside the extended presentation.</p>
+          <h2 data-i18n="sparc.deck.heading">Slides</h2>
+          <p data-i18n="sparc.deck.body">The extended deck has 42 slides and covers the full technical story. The ECCV spotlight talk lasted five minutes and has 11 slides. In the extended deck, the animated figures play inside the slides.</p>
         </div>
 
         <div class="deck-switch" role="group" aria-label="Select presentation" data-i18n-aria-label="sparc.deck.selector">
@@ -165,8 +234,8 @@
       <div class="project-section-inner poster-layout">
         <div class="poster-copy">
           <p class="project-eyebrow" data-i18n="sparc.poster.eyebrow">ECCV 2026</p>
-          <h2 data-i18n="sparc.poster.heading">The project at a glance.</h2>
-          <p data-i18n="sparc.poster.body">The conference poster condenses the motivation, six-stage pipeline, main benchmark results and deployment scope into a single visual overview.</p>
+          <h2 data-i18n="sparc.poster.heading">Poster</h2>
+          <p data-i18n="sparc.poster.body">The ECCV poster covers the motivation, the six-stage pipeline, the main benchmark results and the conditions under which the method applies.</p>
         </div>
         <a class="poster-preview" href="../../assets/projects/sparc/downloads/sparc-poster.pdf" aria-label="Open the conference poster as a PDF" data-i18n-aria-label="sparc.poster.open">
           <img src="../../assets/projects/sparc/poster-preview.png" alt="SPARC ECCV 2026 conference poster" loading="lazy">
@@ -178,7 +247,7 @@
       <div class="project-section-inner resources-layout">
         <div>
           <p class="project-eyebrow" data-i18n="sparc.resources.eyebrow">Resources</p>
-          <h2 data-i18n="sparc.resources.heading">Published paper, preprint, code and presentations.</h2>
+          <h2 data-i18n="sparc.resources.heading">Paper, preprint, code and slides</h2>
         </div>
         <div class="resource-list">
           <a href="https://doi.org/10.1007/978-3-032-37350-2_6">
@@ -219,7 +288,7 @@
       <div class="project-section-inner citation-layout">
         <div>
           <p class="project-eyebrow" data-i18n="sparc.citation.eyebrow">Citation</p>
-          <h2 data-i18n="sparc.citation.heading">Published in ECCV 2026.</h2>
+          <h2 data-i18n="sparc.citation.heading">Published in ECCV 2026</h2>
         </div>
         <p data-i18n="sparc.citation.text">Sakif Hossain*, Julian Teusch*, and Jörg P. Müller. SPARC: Single-Pass Scaling for Motion Forecasting with Conformal Bayesian Last Layers. In Computer Vision – ECCV 2026, Lecture Notes in Computer Science, vol. 17011, pp. 94–112. Springer, 2026. https://doi.org/10.1007/978-3-032-37350-2_6. *Equal contribution.</p>
       </div>
