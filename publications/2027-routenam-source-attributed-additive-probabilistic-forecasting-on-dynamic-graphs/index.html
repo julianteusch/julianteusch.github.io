@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RouteNAM: Source-Attributed Additive Probabilistic Forecasting on Dynamic Graphs | Julian Teusch</title>
+  <meta name="description" content="Forecasts on dynamic graphs, such as taxi pickups in city zones, air quality at monitoring stations, or electricity load, often feed decisions that depend on the full forecast distribution, not only on its mean. Users then need to know which past observations a forecast relied on and how each of them changed the distribution, for example whether it raised the expected value or narrowed the spread. Graph neural forecasters do not answer this directly: they mix past observations inside hidden states, and attention weights show how much a past observation was used, but not what it changed. We introduce RouteNAM, a probabilistic graph forecaster whose explanation is part of its computation. It forecasts through a small number of learned concepts: each concept selects encoded past states of the graph with explicit probabilities, summarizes them in a scalar with its own uncertainty, and maps that scalar to separate effects on the parameters of the forecast distribution, such as its mean and spread. In a New York taxi forecast, one concept that draws on the zone&#039;s encoded state four hours before the forecast hour narrows the spread while barely changing the expected demand, which attention weights alone could not reveal. Among models that learn predictive distributions, RouteNAM achieves the best continuous ranked probability score (CRPS) on ten of eleven datasets. On all three datasets tested, removing the encoded states it ranks highest degrades the CRPS of the explained forecast more than removing matched control states.">
+  <meta name="citation_title" content="RouteNAM: Source-Attributed Additive Probabilistic Forecasting on Dynamic Graphs">
+  <meta name="citation_author" content="Julian Teusch">
+  <meta name="citation_author" content="Sören Schleibaum">
+  <meta name="citation_author" content="Monika Sester">
+  <meta name="citation_author" content="Sven Hartmann">
+  <meta name="citation_publication_date" content="2027">
+  <meta name="citation_journal_title" content="KDD 2027 · ACM SIGKDD">
+  <meta name="citation_abstract_html_url" content="https://julianteusch.github.io/publications/2027-routenam-source-attributed-additive-probabilistic-forecasting-on-dynamic-graphs/">
+  <link rel="canonical" href="https://julianteusch.github.io/publications/2027-routenam-source-attributed-additive-probabilistic-forecasting-on-dynamic-graphs/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="RouteNAM: Source-Attributed Additive Probabilistic Forecasting on Dynamic Graphs">
+  <meta property="og:description" content="Forecasts on dynamic graphs, such as taxi pickups in city zones, air quality at monitoring stations, or electricity load, often feed decisions that depend on the full forecast distribution, not only…">
+  <meta property="og:url" content="https://julianteusch.github.io/publications/2027-routenam-source-attributed-additive-probabilistic-forecasting-on-dynamic-graphs/">
+  <meta property="og:image" content="https://julianteusch.github.io/assets/og-image.jpg">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+  <main class="site-shell publication-page">
+    <nav class="topbar" aria-label="Main navigation" data-i18n-aria-label="nav.label">
+      <a class="wordmark" href="../../">Julian Teusch</a>
+      <div class="topbar-actions">
+        <div class="nav-links">
+          <a href="../../#about" data-i18n="nav.about">About</a>
+          <a href="../../#bio" data-i18n="nav.bio">Bio</a>
+          <a href="../../#projects" data-i18n="nav.projects">Projects</a>
+          <a href="../../#publications" data-i18n="nav.publications">Publications</a>
+          <a href="../../#preprints" data-i18n="nav.preprints">Preprints</a>
+          <a href="../../#contact" data-i18n="nav.contact">Contact</a>
+        </div>
+        <div class="language-switch" role="group" aria-label="Language selection" data-i18n-aria-label="language.switch">
+          <button class="language-button" type="button" data-lang-toggle="de" aria-pressed="false">DE</button>
+          <button class="language-button" type="button" data-lang-toggle="en" aria-pressed="true">EN</button>
+        </div>
+      </div>
+    </nav>
+    <article class="paper-detail">
+      <p class="eyebrow">2027</p>
+      <h1>RouteNAM: Source-Attributed Additive Probabilistic Forecasting on Dynamic Graphs</h1>
+      <p class="paper-authors"><strong>Julian Teusch</strong>, Sören Schleibaum, Monika Sester, Sven Hartmann</p>
+      <p class="publication-meta">KDD 2027 · ACM SIGKDD · <span class="publication-status" data-i18n="publication.status.accepted">Accepted</span></p>
+      <section class="paper-abstract"><h2 data-i18n="paper.abstract">Abstract</h2><p>Forecasts on dynamic graphs, such as taxi pickups in city zones, air quality at monitoring stations, or electricity load, often feed decisions that depend on the full forecast distribution, not only on its mean. Users then need to know which past observations a forecast relied on and how each of them changed the distribution, for example whether it raised the expected value or narrowed the spread. Graph neural forecasters do not answer this directly: they mix past observations inside hidden states, and attention weights show how much a past observation was used, but not what it changed. We introduce RouteNAM, a probabilistic graph forecaster whose explanation is part of its computation. It forecasts through a small number of learned concepts: each concept selects encoded past states of the graph with explicit probabilities, summarizes them in a scalar with its own uncertainty, and maps that scalar to separate effects on the parameters of the forecast distribution, such as its mean and spread. In a New York taxi forecast, one concept that draws on the zone&#039;s encoded state four hours before the forecast hour narrows the spread while barely changing the expected demand, which attention weights alone could not reveal. Among models that learn predictive distributions, RouteNAM achieves the best continuous ranked probability score (CRPS) on ten of eleven datasets. On all three datasets tested, removing the encoded states it ranks highest degrades the CRPS of the explained forecast more than removing matched control states.</p></section>
+      <p class="paper-links">
+        <a href="https://arxiv.org/abs/2612.12883">arXiv</a>
+        <span aria-hidden="true"> · </span>
+        <a href="https://julianteusch.github.io/projects/routenam/" data-i18n="paper.projectPage">Project page</a>
+        <span aria-hidden="true"> · </span>
+        <a href="../../#publications" data-i18n="paper.allPublications">All publications</a>
+      </p>
+    </article>
+  </main>
+  <script src="../../assets/language.js"></script>
+  <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"f2b294e5d1904898a65f5b61f3ee6893"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

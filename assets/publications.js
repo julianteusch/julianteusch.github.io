@@ -34,8 +34,8 @@ function renderPublications() {
 
   if (!publicationData) return;
 
-  const publications = Array.isArray(publicationData.publications) ? publicationData.publications : [];
-  const preprints = Array.isArray(publicationData.preprints) ? publicationData.preprints : [];
+  const publications = sortByYear(publicationData.publications);
+  const preprints = sortByYear(publicationData.preprints);
 
   if (list) {
     list.innerHTML = publications.length
@@ -89,10 +89,30 @@ function renderPublication(publication) {
       <div class="publication-content">
         <h3><a href="${url}">${title}</a></h3>
         <p class="publication-authors">${authors}</p>
-        <p class="publication-meta">${[details, ...links].filter(Boolean).join(" · ")}</p>
+        <p class="publication-meta">${[details, renderStatus(publication.status), ...links].filter(Boolean).join(" · ")}</p>
       </div>
     </li>
   `;
+}
+
+const STATUS_LABELS = {
+  accepted: { key: "publication.status.accepted", label: "Accepted" },
+  "in-press": { key: "publication.status.inPress", label: "In press" },
+};
+
+function renderStatus(status) {
+  const entry = STATUS_LABELS[status];
+  return entry ? `<span class="publication-status">${escapeHtml(localize(entry.key, entry.label))}</span>` : "";
+}
+
+// Newest year first; accepted and in-press papers lead their year, then newest date first.
+function sortByYear(items) {
+  if (!Array.isArray(items)) return [];
+  return [...items].sort((a, b) =>
+    Number(b.year || 0) - Number(a.year || 0)
+    || Number(Boolean(b.status)) - Number(Boolean(a.status))
+    || String(b.date || "").localeCompare(String(a.date || ""))
+    || String(a.title || "").localeCompare(String(b.title || "")));
 }
 
 const SITE_URL = "https://julianteusch.github.io/";
