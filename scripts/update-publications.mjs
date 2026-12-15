@@ -128,7 +128,20 @@ CURATED_PUBLICATIONS.push(
     type: "Conference Paper",
   },
 );
-const CURATED_PREPRINTS = [];
+// Preprints that OpenAlex no longer reliably links to the ORCID. Curated records keep them
+// listed (and keep assertNoUnexpectedRemovals from failing) when OpenAlex drops the authorship.
+const CURATED_PREPRINTS = [
+  {
+    title: "EviNAM: Intelligibility and Uncertainty via Evidential Neural Additive Models",
+    year: 2026,
+    date: "2026-01-13",
+    authors: ["Sören Schleibaum", "Anton Frederik Thielmann", "Julian Teusch", "Benjamin Säfken", "Jörg P. Müller"],
+    venue: "arXiv",
+    doi: "10.48550/arxiv.2601.08556",
+    url: "http://arxiv.org/abs/2601.08556",
+    abstract: "Intelligibility and accurate uncertainty estimation are crucial for reliable decision-making. In this paper, we propose EviNAM, an extension of evidential learning that integrates the interpretability of Neural Additive Models (NAMs) with principled uncertainty estimation. Unlike standard Bayesian neural networks and previous evidential methods, EviNAM enables, in a single pass, both the estimation of the aleatoric and epistemic uncertainty as well as explicit feature contributions. Experiments on synthetic and real data demonstrate that EviNAM matches state-of-the-art predictive performance. While we focus on regression, our method extends naturally to classification and generalized additive models, offering a path toward more intelligible and trustworthy predictions.",
+  },
+];
 
 OPENALEX_URL.searchParams.set("filter", `author.orcid:${ORCID}`);
 OPENALEX_URL.searchParams.set("sort", "publication_year:desc,publication_date:desc");
