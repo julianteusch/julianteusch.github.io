@@ -67,6 +67,7 @@ h3 { font-size: 1.22rem; margin: 0 0 8px; }
 .hero h1 { font-size: clamp(2.6rem, 1.6rem + 4vw, 4rem); margin: 0; letter-spacing: -.025em; }
 .hero .subtitle { font-size: clamp(1.15rem, 1rem + .7vw, 1.45rem); font-weight: 500; margin: 8px 0 16px; }
 .authors { margin: 0 0 24px; color: var(--ink-soft); }
+.publication-links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 24px; font-weight: 600; }
 .lede p { margin: 0 0 12px; font-size: 1.1rem; }
 .lede p:last-child { margin-bottom: 0; }
 .returns { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px 22px; margin-top: 8px; }
